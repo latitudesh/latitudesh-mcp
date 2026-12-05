@@ -38,10 +38,10 @@ export const ManagedDatabasePayloadBilling$zodSchema = z.enum([
 );
 
 /**
- * Restore from a source database backup at create (postgres only)
+ * Restore from a source database backup (postgres only). Required: Managed Databases no longer accepts new databases, only restores.
  */
 export type ManagedDatabasePayloadRecovery = {
-  sourceDatabaseName?: string | undefined;
+  sourceDatabaseName: string;
   backupId?: string | undefined;
 };
 
@@ -49,8 +49,10 @@ export const ManagedDatabasePayloadRecovery$zodSchema: z.ZodType<
   ManagedDatabasePayloadRecovery
 > = z.object({
   backupId: z.string().optional(),
-  sourceDatabaseName: z.string().optional(),
-}).describe("Restore from a source database backup at create (postgres only)");
+  sourceDatabaseName: z.string(),
+}).describe(
+  "Restore from a source database backup (postgres only). Required: Managed Databases no longer accepts new databases, only restores.",
+);
 
 export type ManagedDatabasePayloadAttributes = {
   name: string;
@@ -62,7 +64,7 @@ export type ManagedDatabasePayloadAttributes = {
   parameters?: { [k: string]: any } | undefined;
   pooler?: { [k: string]: any } | undefined;
   backup?: { [k: string]: any } | undefined;
-  recovery?: ManagedDatabasePayloadRecovery | undefined;
+  recovery: ManagedDatabasePayloadRecovery;
   replica_regions?: Array<string> | undefined;
 };
 
@@ -87,10 +89,9 @@ export const ManagedDatabasePayloadAttributes$zodSchema: z.ZodType<
     "PgBouncer pooler configuration at create (postgres only)",
   ),
   project_id: z.string().describe("Project slug"),
-  recovery: z.lazy(() => ManagedDatabasePayloadRecovery$zodSchema).optional()
-    .describe(
-      "Restore from a source database backup at create (postgres only)",
-    ),
+  recovery: z.lazy(() => ManagedDatabasePayloadRecovery$zodSchema).describe(
+    "Restore from a source database backup (postgres only). Required: Managed Databases no longer accepts new databases, only restores.",
+  ),
   region: z.string().describe("Target region"),
   replica_regions: z.array(z.string()).optional().describe(
     "Optional. Reserved for cross-region read replicas (postgres only): accepted and validated, but replica provisioning is not yet active.",

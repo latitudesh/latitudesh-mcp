@@ -5,12 +5,20 @@
 import * as z from "zod";
 import { ApiKey, ApiKey$zodSchema } from "./apikey.js";
 
+export type PostApiKeyMeta = {};
+
+export const PostApiKeyMeta$zodSchema: z.ZodType<PostApiKeyMeta> = z.object({});
+
 /**
  * Created
  */
-export type PostApiKeyResponse = { data?: ApiKey | undefined };
+export type PostApiKeyResponse = {
+  data?: ApiKey | undefined;
+  meta?: PostApiKeyMeta | undefined;
+};
 
 export const PostApiKeyResponse$zodSchema: z.ZodType<PostApiKeyResponse> = z
   .object({
     data: ApiKey$zodSchema.optional(),
+    meta: z.lazy(() => PostApiKeyMeta$zodSchema).optional(),
   }).describe("Created");

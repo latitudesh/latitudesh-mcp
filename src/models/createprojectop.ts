@@ -83,12 +83,21 @@ export const CreateProjectRequest$zodSchema: z.ZodType<CreateProjectRequest> = z
     data: z.lazy(() => CreateProjectData2$zodSchema).optional(),
   });
 
+export type CreateProjectMeta = {};
+
+export const CreateProjectMeta$zodSchema: z.ZodType<CreateProjectMeta> = z
+  .object({});
+
 /**
  * Created
  */
-export type CreateProjectResponse = { data?: Project | undefined };
+export type CreateProjectResponse = {
+  data?: Project | undefined;
+  meta?: CreateProjectMeta | undefined;
+};
 
 export const CreateProjectResponse$zodSchema: z.ZodType<CreateProjectResponse> =
   z.object({
     data: Project$zodSchema.optional(),
+    meta: z.lazy(() => CreateProjectMeta$zodSchema).optional(),
   }).describe("Created");

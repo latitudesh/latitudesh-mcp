@@ -21,7 +21,7 @@ export const ClusterRequirementsDataType$zodSchema = z.enum([
 ]);
 
 /**
- * draft while they're being prepared; awaiting_signature to review and sign; signed once an owner or administrator signs. Any later change asks for a new signature.
+ * draft while they're being prepared; awaiting_signature to review, change and sign; signed once an owner or administrator signs. Signed requirements are locked: changing them or their node groups answers 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them.
  */
 export const RequirementsState = {
   Draft: "draft",
@@ -29,7 +29,7 @@ export const RequirementsState = {
   Signed: "signed",
 } as const;
 /**
- * draft while they're being prepared; awaiting_signature to review and sign; signed once an owner or administrator signs. Any later change asks for a new signature.
+ * draft while they're being prepared; awaiting_signature to review, change and sign; signed once an owner or administrator signs. Signed requirements are locked: changing them or their node groups answers 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them.
  */
 export type RequirementsState = ClosedEnum<typeof RequirementsState>;
 
@@ -38,7 +38,7 @@ export const RequirementsState$zodSchema = z.enum([
   "awaiting_signature",
   "signed",
 ]).describe(
-  "draft while they're being prepared; awaiting_signature to review and sign; signed once an owner or administrator signs. Any later change asks for a new signature.",
+  "draft while they're being prepared; awaiting_signature to review, change and sign; signed once an owner or administrator signs. Signed requirements are locked: changing them or their node groups answers 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them.",
 );
 
 export const NodeGroupKind = {
@@ -221,7 +221,7 @@ export const ClusterRequirementsDataAttributes$zodSchema: z.ZodType<
   ),
   requirements_due_date: z.string().date().nullable().optional(),
   requirements_state: RequirementsState$zodSchema.optional().describe(
-    "draft while they're being prepared; awaiting_signature to review and sign; signed once an owner or administrator signs. Any later change asks for a new signature.",
+    "draft while they're being prepared; awaiting_signature to review, change and sign; signed once an owner or administrator signs. Signed requirements are locked: changing them or their node groups answers 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them.",
   ),
   requirements_version: z.string().nullable().optional().describe(
     "Identifies the requirements shown; signing needs the version the signer was shown",

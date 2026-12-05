@@ -3,11 +3,11 @@
  */
 
 import { objectStoragePostStorageBuckets } from "../../funcs/objectStoragePostStorageBuckets.js";
-import { PostStorageBucketsRequest$zodSchema } from "../../models/poststoragebucketsop.js";
+import { ObjectStoragePayload$zodSchema } from "../../models/objectstoragepayload.js";
 import { formatResult, ToolDefinition } from "../tools.js";
 
 const args = {
-  request: PostStorageBucketsRequest$zodSchema,
+  request: ObjectStoragePayload$zodSchema,
 };
 
 export const tool$objectStoragePostStorageBuckets: ToolDefinition<typeof args> =

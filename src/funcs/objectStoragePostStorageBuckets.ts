@@ -19,9 +19,9 @@ import {
 } from "../models/errors/httpclienterrors.js";
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
 import {
-  PostStorageBucketsRequest,
-  PostStorageBucketsRequest$zodSchema,
-} from "../models/poststoragebucketsop.js";
+  ObjectStoragePayload,
+  ObjectStoragePayload$zodSchema,
+} from "../models/objectstoragepayload.js";
 import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
@@ -33,7 +33,7 @@ import { Result } from "../types/fp.js";
  */
 export function objectStoragePostStorageBuckets(
   client$: LatitudeshCore,
-  request: PostStorageBucketsRequest,
+  request: ObjectStoragePayload,
   options?: RequestOptions,
 ): APIPromise<
   Result<
@@ -56,7 +56,7 @@ export function objectStoragePostStorageBuckets(
 
 async function $do(
   client$: LatitudeshCore,
-  request: PostStorageBucketsRequest,
+  request: ObjectStoragePayload,
   options?: RequestOptions,
 ): Promise<
   [
@@ -75,7 +75,7 @@ async function $do(
 > {
   const parsed$ = safeParse(
     request,
-    (value$) => PostStorageBucketsRequest$zodSchema.parse(value$),
+    (value$) => ObjectStoragePayload$zodSchema.parse(value$),
     "Input validation failed",
   );
   if (!parsed$.ok) {
@@ -86,7 +86,7 @@ async function $do(
   const path$ = pathToFunc("/storage/buckets")();
 
   const headers$ = new Headers(compactMap({
-    "Content-Type": "application/vnd.api+json",
+    "Content-Type": "application/json",
     Accept: "application/vnd.api+json",
   }));
   const securityInput = await extractSecurity(client$._options.security);

@@ -28,7 +28,7 @@ import { Result } from "../types/fp.js";
  * Update filesystem
  *
  * @remarks
- * Allow you to upgrade the size of a filesystem.
+ * Increases the size of a filesystem. Filesystems cannot be shrunk.
  */
 export function filesystemStorageUpdateFilesystem(
   client$: LatitudeshCore,

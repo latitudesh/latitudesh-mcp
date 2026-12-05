@@ -1,9 +1,9 @@
-speakeasyVersion: 1.811.0
+speakeasyVersion: 1.813.4
 sources:
     Latitudesh-OAS:
         sourceNamespace: latitudesh-oas
-        sourceRevisionDigest: sha256:c95196780a1de79b384abe22bdcc473b25188ca131df8f967df0694bcfd90ed6
-        sourceBlobDigest: sha256:3e1b1d754b4c16c8b9a13e4b534e2703b3122c17dfbde71d1fc7b4fb25314f79
+        sourceRevisionDigest: sha256:dd1fa57cbbe20b2e6f42549eb8db55d0de0f5d24fa0daa8d61c3c4ef6467d329
+        sourceBlobDigest: sha256:f8c43fe8cf846ffd317aadbf181652b7eb06ca070d90647967b1fb30c95c6ee4
         tags:
             - latest
             - "2023-06-01"
@@ -11,8 +11,8 @@ targets:
     latitudesh:
         source: Latitudesh-OAS
         sourceNamespace: latitudesh-oas
-        sourceRevisionDigest: sha256:c95196780a1de79b384abe22bdcc473b25188ca131df8f967df0694bcfd90ed6
-        sourceBlobDigest: sha256:3e1b1d754b4c16c8b9a13e4b534e2703b3122c17dfbde71d1fc7b4fb25314f79
+        sourceRevisionDigest: sha256:dd1fa57cbbe20b2e6f42549eb8db55d0de0f5d24fa0daa8d61c3c4ef6467d329
+        sourceBlobDigest: sha256:f8c43fe8cf846ffd317aadbf181652b7eb06ca070d90647967b1fb30c95c6ee4
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

@@ -199,7 +199,6 @@ export const VirtualMachinePlansLocations$zodSchema: z.ZodType<
 
 export type VirtualMachinePlansRegion = {
   name?: string | undefined;
-  available?: Array<string> | undefined;
   pricing?: { [k: string]: VirtualMachinePlansPricing } | undefined;
   locations?: VirtualMachinePlansLocations | undefined;
   stock_level?: VirtualMachinePlansRegionStockLevel | undefined;
@@ -208,7 +207,6 @@ export type VirtualMachinePlansRegion = {
 export const VirtualMachinePlansRegion$zodSchema: z.ZodType<
   VirtualMachinePlansRegion
 > = z.object({
-  available: z.array(z.string()).optional(),
   locations: z.lazy(() => VirtualMachinePlansLocations$zodSchema).optional(),
   name: z.string().optional(),
   pricing: z.record(

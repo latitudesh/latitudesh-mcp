@@ -3,11 +3,6 @@
  */
 
 import * as z from "zod";
-import { ErrorObject, ErrorObject$zodSchema } from "./errorobject.js";
-import {
-  VirtualMachineBackup,
-  VirtualMachineBackup$zodSchema,
-} from "./virtualmachinebackup.js";
 
 export type GetVirtualMachineBackupRequest = { id: string };
 
@@ -16,14 +11,3 @@ export const GetVirtualMachineBackupRequest$zodSchema: z.ZodType<
 > = z.object({
   id: z.string(),
 });
-
-export type GetVirtualMachineBackupResponse =
-  | VirtualMachineBackup
-  | ErrorObject;
-
-export const GetVirtualMachineBackupResponse$zodSchema: z.ZodType<
-  GetVirtualMachineBackupResponse
-> = z.union([
-  VirtualMachineBackup$zodSchema,
-  ErrorObject$zodSchema,
-]);

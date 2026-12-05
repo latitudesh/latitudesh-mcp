@@ -239,19 +239,6 @@ export const CreateServerRaidLevel2$zodSchema = z.enum([
   "raid-10",
 ]);
 
-export const CreateServerFilesystem2 = {
-  Ext4: "ext4",
-  Xfs: "xfs",
-} as const;
-export type CreateServerFilesystem2 = ClosedEnum<
-  typeof CreateServerFilesystem2
->;
-
-export const CreateServerFilesystem2$zodSchema = z.enum([
-  "ext4",
-  "xfs",
-]);
-
 /**
  * The server billing type. Accepts `hourly` and `monthly` for on demand projects and `yearly` for reserved projects.
  */
@@ -277,7 +264,7 @@ export type CreateServerDiskLayout2 = {
   count: number;
   role: CreateServerRole2;
   raid_level?: CreateServerRaidLevel2 | null | undefined;
-  filesystem?: CreateServerFilesystem2 | null | undefined;
+  filesystem?: string | null | undefined;
   mount_point?: string | null | undefined;
 };
 
@@ -285,7 +272,7 @@ export const CreateServerDiskLayout2$zodSchema: z.ZodType<
   CreateServerDiskLayout2
 > = z.object({
   count: z.int(),
-  filesystem: CreateServerFilesystem2$zodSchema.nullable().optional(),
+  filesystem: z.string().nullable().optional(),
   mount_point: z.string().nullable().optional(),
   raid_level: CreateServerRaidLevel2$zodSchema.nullable().optional(),
   role: CreateServerRole2$zodSchema,
@@ -319,10 +306,12 @@ export const CreateServerAttributes2$zodSchema: z.ZodType<
     "The server billing type. Accepts `hourly` and `monthly` for on demand projects and `yearly` for reserved projects.",
   ),
   disk_layout: z.array(z.lazy(() => CreateServerDiskLayout2$zodSchema))
-    .nullable().optional(),
+    .nullable().optional().describe(
+      "Per-group disk layout. Mutually exclusive with `raid`.",
+    ),
   hostname: z.string().describe("The server hostname"),
   ipxe: z.string().nullable().optional().describe(
-    "URL where iPXE script is stored on, OR the iPXE script encoded in base64. This attribute is required when iPXE is selected as operating system.",
+    "URL where iPXE script is stored on, OR the iPXE script encoded in base64. This attribute is required when iPXE is selected as operating system. Scripts may include the placeholders `{{\"{{\"}} PUBLIC_IP }}`, `{{\"{{\"}} PUBLIC_GW }}` and `{{\"{{\"}} NETMASK }}`, which are rendered with the assigned server values.",
   ),
   operating_system: CreateServerOperatingSystem2$zodSchema.describe(
     "The operating system slug for the new server",

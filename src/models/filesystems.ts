@@ -4,19 +4,14 @@
 
 import * as z from "zod";
 import { FilesystemData, FilesystemData$zodSchema } from "./filesystemdata.js";
-
-export type FilesystemsMeta = {};
-
-export const FilesystemsMeta$zodSchema: z.ZodType<FilesystemsMeta> = z.object(
-  {},
-);
+import { PaginationMeta, PaginationMeta$zodSchema } from "./paginationmeta.js";
 
 export type Filesystems = {
   data?: Array<FilesystemData> | undefined;
-  meta?: FilesystemsMeta | undefined;
+  meta?: PaginationMeta | undefined;
 };
 
 export const Filesystems$zodSchema: z.ZodType<Filesystems> = z.object({
   data: z.array(FilesystemData$zodSchema).optional(),
-  meta: z.lazy(() => FilesystemsMeta$zodSchema).optional(),
+  meta: PaginationMeta$zodSchema.optional(),
 });

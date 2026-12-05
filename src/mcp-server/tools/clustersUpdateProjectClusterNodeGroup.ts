@@ -16,7 +16,7 @@ export const tool$clustersUpdateProjectClusterNodeGroup: ToolDefinition<
   name: "clusters-update-project-cluster-node-group",
   description: `Update a cluster node group
 
-Changes the attributes sent of one of your cluster's node groups. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Signed requirements need to be signed again. Needs an owner, administrator or collaborator.`,
+Changes the attributes sent of one of your cluster's node groups. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Signed requirements are locked and answer 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them. Needs an owner, administrator or collaborator.`,
   annotations: {
     "title": "",
     "destructiveHint": false,

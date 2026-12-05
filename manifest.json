@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.3",
   "name": "latitudesh",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "",
   "long_description": "Latitude.sh API: The Latitude.sh API is a RESTful API to manage your Latitude.sh account. It allows you to perform the same actions as the Latitude.sh dashboard.",
   "author": {
@@ -95,7 +95,27 @@
     },
     {
       "name": "inference-get-inference-usage",
-      "description": "Get inference usage for a project\n\nReturns the project's inference requests, tokens and estimated cost for the window, per model and as a time series. The estimate uses current model prices.\n"
+      "description": "Get inference usage for a project\n\nReturns the project's inference requests, tokens and estimated cost for the window, per model and as a time series. The estimate uses current model prices and charges cached input tokens at the cached input price.\n"
+    },
+    {
+      "name": "inference-get-inference-endpoints",
+      "description": "List dedicated inference endpoints\n\n**Beta.** Lists the project's dedicated endpoints, newest first. Deleted endpoints aren't listed.\n"
+    },
+    {
+      "name": "inference-post-inference-endpoint",
+      "description": "Order a dedicated inference endpoint\n\n**Beta.** Orders a dedicated endpoint that runs a catalog model on GPUs reserved for the project. The endpoint starts as `provisioning` and becomes `running` once its replicas are ready. Call it by sending its `name` as `model` with one of the project's inference API keys.\n"
+    },
+    {
+      "name": "inference-get-inference-endpoint",
+      "description": "Retrieve a dedicated inference endpoint\n\n**Beta.** Returns one dedicated endpoint. `status` and `replicas.ready` follow the replicas running on the GPUs.\n"
+    },
+    {
+      "name": "inference-delete-inference-endpoint",
+      "description": "Delete a dedicated inference endpoint\n\n**Beta.** Deletes the endpoint. It is gone from every listing at once, its name is never reused, and its replicas stop in the background.\n"
+    },
+    {
+      "name": "inference-patch-inference-endpoint",
+      "description": "Scale a dedicated inference endpoint\n\n**Beta.** Changes how many replicas the endpoint runs; nothing else about an endpoint can change. The status stays as it is while new replicas load, and `replicas.ready` catches up with `replicas.desired`. A `failed` endpoint can't be scaled: delete it and order a new one.\n"
     },
     {
       "name": "baselines-preview-get-baselines",
@@ -454,6 +474,10 @@
       "description": "Delete bucket\n\nAllows you to remove an object storage from a project."
     },
     {
+      "name": "object-storage-patch-storage-buckets",
+      "description": "Update bucket\n\nUpdates versioning, locking and bucket logging settings for an object storage bucket."
+    },
+    {
       "name": "object-storage-get-storage-bucket-lifecycle-rules",
       "description": "List lifecycle rules\n\nLists all lifecycle rules for a specific object storage bucket."
     },
@@ -523,7 +547,7 @@
     },
     {
       "name": "clusters-update-project-cluster-requirements",
-      "description": "Change cluster requirements\n\nApplies one change to your requirements: add or remove a requirement or the checks of a block, or set what a requirement expects. Signed requirements need to be signed again. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Needs an owner, administrator or collaborator."
+      "description": "Change cluster requirements\n\nApplies one change to your requirements: add or remove a requirement or the checks of a block, or set what a requirement expects. Signed requirements are locked and answer 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Needs an owner, administrator or collaborator."
     },
     {
       "name": "clusters-sign-project-cluster-requirements",
@@ -539,7 +563,7 @@
     },
     {
       "name": "clusters-create-project-cluster-node-group",
-      "description": "Create a cluster node group\n\nAdds a node group to your cluster. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Signed requirements need to be signed again. Needs an owner, administrator or collaborator."
+      "description": "Create a cluster node group\n\nAdds a node group to your cluster. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Signed requirements are locked and answer 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them. Needs an owner, administrator or collaborator."
     },
     {
       "name": "clusters-delete-project-cluster-node-group",
@@ -547,7 +571,7 @@
     },
     {
       "name": "clusters-update-project-cluster-node-group",
-      "description": "Update a cluster node group\n\nChanges the attributes sent of one of your cluster's node groups. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Signed requirements need to be signed again. Needs an owner, administrator or collaborator."
+      "description": "Update a cluster node group\n\nChanges the attributes sent of one of your cluster's node groups. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Signed requirements are locked and answer 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them. Needs an owner, administrator or collaborator."
     },
     {
       "name": "regions-get",
@@ -671,7 +695,7 @@
     },
     {
       "name": "filesystem-storage-update-filesystem",
-      "description": "Update filesystem\n\nAllow you to upgrade the size of a filesystem."
+      "description": "Update filesystem\n\nIncreases the size of a filesystem. Filesystems cannot be shrunk."
     },
     {
       "name": "filesystem-storage-get-filesystem-attachment",
@@ -791,7 +815,7 @@
     },
     {
       "name": "virtual-machines-update-virtual-machine",
-      "description": "Update VM\n\nUpdates a Virtual Machine's display name (hostname).\n"
+      "description": "Update VM\n\nUpdates a Virtual Machine: its display name (hostname), tags or billing cycle (200), or, sent on its\nown, its `plan` for a vertical upgrade (202).\n"
     },
     {
       "name": "virtual-machines-create-virtual-machine-action",
@@ -812,6 +836,14 @@
     {
       "name": "virtual-machines-destroy-network-attachment",
       "description": "Detach a network from a VM\n\nDetaches a virtual network (VLAN) from a Virtual Machine. Work runs asynchronously and returns 202 Accepted. A running VM restarts so the NIC is removed from the guest; a VM that is not running loses it when it next starts.\n\nOn VMs created with `apply_network_on_boot` enabled, that boot also removes the NIC's configuration. If you configured the NIC yourself, remove that configuration before detaching, as described in [Private networks: configure the OS](https://www.latitude.sh/docs/networking/private-networks#step-3-configure-the-os).\n\nSome virtual machines run on older infrastructure that doesn't support network attachments. On those VMs, attaching or detaching a network returns 422 `VIRTUAL_NETWORK_ATTACHMENT_UNSUPPORTED` and leaves the VM unchanged.\n"
+    },
+    {
+      "name": "virtual-machines-lock-virtual-machine",
+      "description": "Lock virtual machine\n\nLocks the virtual machine. A locked virtual machine cannot be deleted or modified and no actions can be performed on it."
+    },
+    {
+      "name": "virtual-machines-unlock-virtual-machine",
+      "description": "Unlock virtual machine\n\nUnlocks the virtual machine. A locked virtual machine cannot be deleted or modified and no actions can be performed on it."
     },
     {
       "name": "virtual-machine-backups-list-for-virtual-machine",
@@ -903,7 +935,7 @@
     },
     {
       "name": "managed-databases-create-managed-database",
-      "description": "Create a managed database"
+      "description": "Create a managed database\n\nManaged Databases is in maintenance mode: new databases can no longer be created. This endpoint only accepts restores, which require `recovery.sourceDatabaseName` pointing to an existing database in the project."
     },
     {
       "name": "managed-databases-show-managed-database",

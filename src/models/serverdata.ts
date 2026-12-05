@@ -220,6 +220,21 @@ export const ServerDataCredentials$zodSchema: z.ZodType<ServerDataCredentials> =
     "Latest provisioning credentials, lazy loaded. Request it with `extra_fields[servers]=credentials`. Empty when the latest provisioning has no valid credentials.",
   );
 
+/**
+ * **Preview.** The VPC this server is in, or null.
+ */
+export type ServerDataVpc = {
+  id?: string | undefined;
+  private_ipv4?: string | undefined;
+  name?: string | undefined;
+};
+
+export const ServerDataVpc$zodSchema: z.ZodType<ServerDataVpc> = z.object({
+  id: z.string().optional(),
+  name: z.string().optional(),
+  private_ipv4: z.string().optional(),
+}).describe("**Preview.** The VPC this server is in, or null.");
+
 export type ServerDataAttributes = {
   tags?: Array<ServerDataTag> | undefined;
   hostname?: string | undefined;
@@ -249,6 +264,7 @@ export type ServerDataAttributes = {
   credentials?: ServerDataCredentials | null | undefined;
   project?: ProjectInclude | undefined;
   team?: TeamInclude | undefined;
+  vpc?: ServerDataVpc | null | undefined;
 };
 
 export const ServerDataAttributes$zodSchema: z.ZodType<ServerDataAttributes> = z
@@ -279,7 +295,9 @@ export const ServerDataAttributes$zodSchema: z.ZodType<ServerDataAttributes> = z
       .optional(),
     plan: z.lazy(() => ServerDataPlan$zodSchema).optional(),
     price: z.number().nullable().optional(),
-    primary_ipv4: z.string().nullable().optional(),
+    primary_ipv4: z.string().nullable().optional().describe(
+      "The public IPv4. For a server in a VPC, its floating public IP, or null without one.",
+    ),
     primary_ipv6: z.string().nullable().optional(),
     project: ProjectInclude$zodSchema.optional(),
     public_network: z.lazy(() => ServerDataPublicNetwork$zodSchema).nullable()
@@ -300,6 +318,9 @@ export const ServerDataAttributes$zodSchema: z.ZodType<ServerDataAttributes> = z
     ),
     tags: z.array(z.lazy(() => ServerDataTag$zodSchema)).optional(),
     team: TeamInclude$zodSchema.optional(),
+    vpc: z.lazy(() => ServerDataVpc$zodSchema).nullable().optional().describe(
+      "**Preview.** The VPC this server is in, or null.",
+    ),
   });
 
 export type ServerData = {

@@ -16,7 +16,7 @@ export const tool$filesystemStorageUpdateFilesystem: ToolDefinition<
   name: "filesystem-storage-update-filesystem",
   description: `Update filesystem
 
-Allow you to upgrade the size of a filesystem.`,
+Increases the size of a filesystem. Filesystems cannot be shrunk.`,
   annotations: {
     "title": "",
     "destructiveHint": false,

@@ -27,6 +27,7 @@ export type CreateKubernetesClusterAttributes = {
   control_plane_count?: number | null | undefined;
   worker_count?: number | null | undefined;
   operating_system?: string | null | undefined;
+  worker_operating_system?: string | null | undefined;
 };
 
 export const CreateKubernetesClusterAttributes$zodSchema: z.ZodType<
@@ -36,7 +37,7 @@ export const CreateKubernetesClusterAttributes$zodSchema: z.ZodType<
     "Number of control plane nodes. Defaults to 1.",
   ),
   kubernetes_version: z.string().nullable().optional().describe(
-    "The Kubernetes version to install. Defaults to v1.34.3+rke2r1.",
+    "The Kubernetes version to install. Defaults to the latest available version.",
   ),
   name: z.string().nullable().optional().describe(
     "The cluster name. Must follow Kubernetes naming rules: lowercase alphanumeric or hyphens, must start and end with alphanumeric, max 63 characters. Auto-generated if omitted.",
@@ -58,6 +59,9 @@ export const CreateKubernetesClusterAttributes$zodSchema: z.ZodType<
   ),
   worker_count: z.int().nullable().optional().describe(
     "Number of worker nodes. Defaults to 1.",
+  ),
+  worker_operating_system: z.string().nullable().optional().describe(
+    "Operating system slug override for worker nodes. Falls back to operating_system, then to the worker plan default (auto-resolves to ubuntu24_ml_in_a_box for GPU plans).",
   ),
   worker_plan: z.string().nullable().optional().describe(
     "The machine plan for worker nodes. Defaults to the control plane plan if not specified.",

@@ -19,16 +19,18 @@ export const ObjectStorageDataType$zodSchema = z.enum([
 /**
  * Storage class tier
  */
-export const StorageClass = {
+export const ObjectStorageDataStorageClass = {
   Standard: "standard",
   HighPerformance: "high_performance",
 } as const;
 /**
  * Storage class tier
  */
-export type StorageClass = ClosedEnum<typeof StorageClass>;
+export type ObjectStorageDataStorageClass = ClosedEnum<
+  typeof ObjectStorageDataStorageClass
+>;
 
-export const StorageClass$zodSchema = z.enum([
+export const ObjectStorageDataStorageClass$zodSchema = z.enum([
   "standard",
   "high_performance",
 ]).describe("Storage class tier");
@@ -36,7 +38,7 @@ export const StorageClass$zodSchema = z.enum([
 /**
  * Object lock retention mode
  */
-export const RetentionMode = {
+export const ObjectStorageDataRetentionMode = {
   None: "NONE",
   Compliance: "COMPLIANCE",
   Governance: "GOVERNANCE",
@@ -44,13 +46,30 @@ export const RetentionMode = {
 /**
  * Object lock retention mode
  */
-export type RetentionMode = ClosedEnum<typeof RetentionMode>;
+export type ObjectStorageDataRetentionMode = ClosedEnum<
+  typeof ObjectStorageDataRetentionMode
+>;
 
-export const RetentionMode$zodSchema = z.enum([
+export const ObjectStorageDataRetentionMode$zodSchema = z.enum([
   "NONE",
   "COMPLIANCE",
   "GOVERNANCE",
 ]).describe("Object lock retention mode");
+
+export type ObjectStorageDataSite = {
+  id?: string | undefined;
+  name?: string | undefined;
+  slug?: string | undefined;
+  facility?: string | undefined;
+};
+
+export const ObjectStorageDataSite$zodSchema: z.ZodType<ObjectStorageDataSite> =
+  z.object({
+    facility: z.string().optional(),
+    id: z.string().optional(),
+    name: z.string().optional(),
+    slug: z.string().optional(),
+  });
 
 /**
  * Region information where the object storage is located
@@ -59,6 +78,7 @@ export type ObjectStorageDataRegion = {
   id?: string | undefined;
   city?: string | undefined;
   country?: string | null | undefined;
+  site?: ObjectStorageDataSite | null | undefined;
 };
 
 export const ObjectStorageDataRegion$zodSchema: z.ZodType<
@@ -67,6 +87,7 @@ export const ObjectStorageDataRegion$zodSchema: z.ZodType<
   city: z.string().optional().describe("City identifier"),
   country: z.string().nullable().optional().describe("Country name"),
   id: z.string().optional().describe("Region identifier"),
+  site: z.lazy(() => ObjectStorageDataSite$zodSchema).nullable().optional(),
 }).describe("Region information where the object storage is located");
 
 /**
@@ -84,27 +105,57 @@ export const ObjectStorageDataCredentials$zodSchema: z.ZodType<
   "S3 access credentials. Only included when `extra_fields[object_storages]=credentials` is requested and the requesting user is the bucket's creator.",
 );
 
+/**
+ * Delivery of this bucket's access logs to another bucket. Only present when bucket logging is configured.
+ */
+export type ObjectStorageDataBucketLogging = {
+  storage_id?: string | undefined;
+  prefix?: string | null | undefined;
+  key_format?: string | null | undefined;
+};
+
+export const ObjectStorageDataBucketLogging$zodSchema: z.ZodType<
+  ObjectStorageDataBucketLogging
+> = z.object({
+  key_format: z.string().nullable().optional().describe(
+    "Format of the log object keys: `SIMPLE_PREFIX`, `PARTITIONED_PREFIX_EVENT_TIME` or `PARTITIONED_PREFIX_DELIVERY_TIME`.",
+  ),
+  prefix: z.string().nullable().optional().describe(
+    "Prefix for the log objects.",
+  ),
+  storage_id: z.string().optional().describe(
+    "Bucket that receives the access logs.",
+  ),
+}).describe(
+  "Delivery of this bucket's access logs to another bucket. Only present when bucket logging is configured.",
+);
+
 export type ObjectStorageDataAttributes = {
   name?: string | undefined;
   storage_type?: string | undefined;
-  storage_class?: StorageClass | undefined;
+  storage_class?: ObjectStorageDataStorageClass | undefined;
   created_at?: string | null | undefined;
   bucket_name?: string | undefined;
   endpoint?: string | undefined;
   versioning?: boolean | null | undefined;
   locking?: boolean | null | undefined;
-  retention_mode?: RetentionMode | null | undefined;
+  retention_mode?: ObjectStorageDataRetentionMode | null | undefined;
   retention_period?: number | null | undefined;
   source?: string | undefined;
   region?: ObjectStorageDataRegion | null | undefined;
   credentials?: ObjectStorageDataCredentials | null | undefined;
   project?: ProjectInclude | undefined;
   team?: TeamInclude | undefined;
+  bucket_logging?: ObjectStorageDataBucketLogging | undefined;
 };
 
 export const ObjectStorageDataAttributes$zodSchema: z.ZodType<
   ObjectStorageDataAttributes
 > = z.object({
+  bucket_logging: z.lazy(() => ObjectStorageDataBucketLogging$zodSchema)
+    .optional().describe(
+      "Delivery of this bucket's access logs to another bucket. Only present when bucket logging is configured.",
+    ),
   bucket_name: z.string().optional().describe("S3-compatible bucket name"),
   created_at: z.iso.datetime({ offset: true }).nullable().optional().describe(
     "Timestamp when the object storage was created",
@@ -123,16 +174,15 @@ export const ObjectStorageDataAttributes$zodSchema: z.ZodType<
   project: ProjectInclude$zodSchema.optional(),
   region: z.lazy(() => ObjectStorageDataRegion$zodSchema).nullable().optional()
     .describe("Region information where the object storage is located"),
-  retention_mode: RetentionMode$zodSchema.nullable().optional().describe(
-    "Object lock retention mode",
-  ),
+  retention_mode: ObjectStorageDataRetentionMode$zodSchema.nullable().optional()
+    .describe("Object lock retention mode"),
   retention_period: z.int().nullable().optional().describe(
     "Default retention period in days when object lock is enabled",
   ),
   source: z.string().optional().describe(
     "How the bucket originated: `default` for buckets created through the API, or `synchronized` for buckets imported from the storage provider.",
   ),
-  storage_class: StorageClass$zodSchema.optional().describe(
+  storage_class: ObjectStorageDataStorageClass$zodSchema.optional().describe(
     "Storage class tier",
   ),
   storage_type: z.string().optional().describe(

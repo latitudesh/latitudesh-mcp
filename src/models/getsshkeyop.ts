@@ -13,12 +13,20 @@ export const GetSshKeyRequest$zodSchema: z.ZodType<GetSshKeyRequest> = z.object(
   },
 );
 
+export type GetSshKeyMeta = {};
+
+export const GetSshKeyMeta$zodSchema: z.ZodType<GetSshKeyMeta> = z.object({});
+
 /**
  * Success
  */
-export type GetSshKeyResponse = { data?: SshKeyData | undefined };
+export type GetSshKeyResponse = {
+  data?: SshKeyData | undefined;
+  meta?: GetSshKeyMeta | undefined;
+};
 
 export const GetSshKeyResponse$zodSchema: z.ZodType<GetSshKeyResponse> = z
   .object({
     data: SshKeyData$zodSchema.optional(),
+    meta: z.lazy(() => GetSshKeyMeta$zodSchema).optional(),
   }).describe("Success");

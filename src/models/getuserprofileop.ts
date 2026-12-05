@@ -5,13 +5,22 @@
 import * as z from "zod";
 import { User, User$zodSchema } from "./user.js";
 
+export type GetUserProfileMeta = {};
+
+export const GetUserProfileMeta$zodSchema: z.ZodType<GetUserProfileMeta> = z
+  .object({});
+
 /**
  * Success
  */
-export type GetUserProfileResponse = { data?: User | undefined };
+export type GetUserProfileResponse = {
+  data?: User | undefined;
+  meta?: GetUserProfileMeta | undefined;
+};
 
 export const GetUserProfileResponse$zodSchema: z.ZodType<
   GetUserProfileResponse
 > = z.object({
   data: User$zodSchema.optional(),
+  meta: z.lazy(() => GetUserProfileMeta$zodSchema).optional(),
 }).describe("Success");

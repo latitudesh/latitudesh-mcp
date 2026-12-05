@@ -8,18 +8,16 @@ import { ClosedEnum } from "../types/enums.js";
 /**
  * Backend storage tier of the access key. `standard` targets Wasabi; `high_performance` targets VAST.
  */
-export const DeleteStorageAccessKeysUsernameStorageClass = {
+export const PathParamStorageClass = {
   Standard: "standard",
   HighPerformance: "high_performance",
 } as const;
 /**
  * Backend storage tier of the access key. `standard` targets Wasabi; `high_performance` targets VAST.
  */
-export type DeleteStorageAccessKeysUsernameStorageClass = ClosedEnum<
-  typeof DeleteStorageAccessKeysUsernameStorageClass
->;
+export type PathParamStorageClass = ClosedEnum<typeof PathParamStorageClass>;
 
-export const DeleteStorageAccessKeysUsernameStorageClass$zodSchema = z.enum([
+export const PathParamStorageClass$zodSchema = z.enum([
   "standard",
   "high_performance",
 ]).describe(
@@ -28,7 +26,7 @@ export const DeleteStorageAccessKeysUsernameStorageClass$zodSchema = z.enum([
 
 export type DeleteStorageAccessKeysUsernameRequest = {
   username: string;
-  storage_class: DeleteStorageAccessKeysUsernameStorageClass;
+  storage_class: PathParamStorageClass;
   project: string;
   region?: string | undefined;
 };
@@ -40,7 +38,7 @@ export const DeleteStorageAccessKeysUsernameRequest$zodSchema: z.ZodType<
   region: z.string().describe(
     "Region slug (e.g., `DAL`, `SAO2`). Required for `high_performance` (VAST) keys to select the VAST cluster; ignored for `standard` (Wasabi) keys.",
   ).optional(),
-  storage_class: DeleteStorageAccessKeysUsernameStorageClass$zodSchema.describe(
+  storage_class: PathParamStorageClass$zodSchema.describe(
     "Backend storage tier of the access key. `standard` targets Wasabi; `high_performance` targets VAST.",
   ),
   username: z.string().describe("Name of the access key to delete."),

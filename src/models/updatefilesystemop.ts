@@ -20,7 +20,7 @@ export type UpdateFilesystemAttributes2 = { size_in_gb: number };
 export const UpdateFilesystemAttributes2$zodSchema: z.ZodType<
   UpdateFilesystemAttributes2
 > = z.object({
-  size_in_gb: z.int().describe("Size in GB (not required, default is 1500)"),
+  size_in_gb: z.int().describe("New size in GB. Filesystems can only grow."),
 });
 
 export type UpdateFilesystemData2 = {

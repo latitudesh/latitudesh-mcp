@@ -56,13 +56,22 @@ export const PostProjectSshKeyRequest$zodSchema: z.ZodType<
   project_id: z.string().describe("Project ID or Slug"),
 });
 
+export type PostProjectSshKeyMeta = {};
+
+export const PostProjectSshKeyMeta$zodSchema: z.ZodType<PostProjectSshKeyMeta> =
+  z.object({});
+
 /**
  * Created
  */
-export type PostProjectSshKeyResponse = { data?: SshKeyData | undefined };
+export type PostProjectSshKeyResponse = {
+  data?: SshKeyData | undefined;
+  meta?: PostProjectSshKeyMeta | undefined;
+};
 
 export const PostProjectSshKeyResponse$zodSchema: z.ZodType<
   PostProjectSshKeyResponse
 > = z.object({
   data: SshKeyData$zodSchema.optional(),
+  meta: z.lazy(() => PostProjectSshKeyMeta$zodSchema).optional(),
 }).describe("Created");

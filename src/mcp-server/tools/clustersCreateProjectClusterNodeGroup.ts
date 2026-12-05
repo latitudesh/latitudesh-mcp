@@ -16,7 +16,7 @@ export const tool$clustersCreateProjectClusterNodeGroup: ToolDefinition<
   name: "clusters-create-project-cluster-node-group",
   description: `Create a cluster node group
 
-Adds a node group to your cluster. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Signed requirements need to be signed again. Needs an owner, administrator or collaborator.`,
+Adds a node group to your cluster. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Signed requirements are locked and answer 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them. Needs an owner, administrator or collaborator.`,
   annotations: {
     "title": "",
     "destructiveHint": false,

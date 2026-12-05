@@ -80,12 +80,21 @@ export const UpdateProjectRequest$zodSchema: z.ZodType<UpdateProjectRequest> = z
     project_id: z.string().describe("The project ID or Slug"),
   });
 
+export type UpdateProjectMeta = {};
+
+export const UpdateProjectMeta$zodSchema: z.ZodType<UpdateProjectMeta> = z
+  .object({});
+
 /**
  * Success
  */
-export type UpdateProjectResponse = { data?: Project | undefined };
+export type UpdateProjectResponse = {
+  data?: Project | undefined;
+  meta?: UpdateProjectMeta | undefined;
+};
 
 export const UpdateProjectResponse$zodSchema: z.ZodType<UpdateProjectResponse> =
   z.object({
     data: Project$zodSchema.optional(),
+    meta: z.lazy(() => UpdateProjectMeta$zodSchema).optional(),
   }).describe("Success");

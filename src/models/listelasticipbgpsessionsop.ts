@@ -3,6 +3,8 @@
  */
 
 import * as z from "zod";
+import { BgpSessions, BgpSessions$zodSchema } from "./bgpsessions.js";
+import { ErrorObject, ErrorObject$zodSchema } from "./errorobject.js";
 
 export type ListElasticIpBgpSessionsRequest = { elastic_ip_id: string };
 
@@ -11,3 +13,12 @@ export const ListElasticIpBgpSessionsRequest$zodSchema: z.ZodType<
 > = z.object({
   elastic_ip_id: z.string(),
 });
+
+export type ListElasticIpBgpSessionsResponse = BgpSessions | ErrorObject;
+
+export const ListElasticIpBgpSessionsResponse$zodSchema: z.ZodType<
+  ListElasticIpBgpSessionsResponse
+> = z.union([
+  BgpSessions$zodSchema,
+  ErrorObject$zodSchema,
+]);

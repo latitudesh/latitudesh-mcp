@@ -29,7 +29,9 @@ export const KubernetesClusterKubeconfigData$zodSchema: z.ZodType<
 > = z.object({
   attributes: z.lazy(() => KubernetesClusterKubeconfigAttributes$zodSchema)
     .optional(),
-  id: z.string().optional().describe("The cluster name"),
+  id: z.string().optional().describe(
+    "The cluster ID in hashed format (kc_<hash>)",
+  ),
   type: z.string().optional(),
 });
 

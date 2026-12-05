@@ -3,10 +3,22 @@
  */
 
 import * as z from "zod";
+import { ClosedEnum } from "../types/enums.js";
+
+export const KubernetesClusterCreateResponseType = {
+  KubernetesClusters: "kubernetes_clusters",
+} as const;
+export type KubernetesClusterCreateResponseType = ClosedEnum<
+  typeof KubernetesClusterCreateResponseType
+>;
+
+export const KubernetesClusterCreateResponseType$zodSchema = z.enum([
+  "kubernetes_clusters",
+]);
 
 export type KubernetesClusterCreateResponseAttributes = {
-  name?: string | undefined;
-  status?: string | undefined;
+  name: string;
+  status: string;
   control_plane_endpoint?: string | null | undefined;
 };
 
@@ -16,27 +28,24 @@ export const KubernetesClusterCreateResponseAttributes$zodSchema: z.ZodType<
   control_plane_endpoint: z.string().nullable().optional().describe(
     "The URL endpoint for the Kubernetes API server",
   ),
-  name: z.string().optional().describe("The cluster name"),
-  status: z.string().optional().describe(
+  name: z.string().describe("The cluster name"),
+  status: z.string().describe(
     "The cluster status (always 'provisioning' on creation)",
   ),
 });
 
 export type KubernetesClusterCreateResponseData = {
-  id?: string | undefined;
-  type?: string | undefined;
-  attributes?: KubernetesClusterCreateResponseAttributes | undefined;
+  id: string;
+  type: KubernetesClusterCreateResponseType;
+  attributes: KubernetesClusterCreateResponseAttributes;
 };
 
 export const KubernetesClusterCreateResponseData$zodSchema: z.ZodType<
   KubernetesClusterCreateResponseData
 > = z.object({
-  attributes: z.lazy(() => KubernetesClusterCreateResponseAttributes$zodSchema)
-    .optional(),
-  id: z.string().optional().describe(
-    "The cluster ID in hashed format (kc_<hash>)",
-  ),
-  type: z.string().optional(),
+  attributes: z.lazy(() => KubernetesClusterCreateResponseAttributes$zodSchema),
+  id: z.string().describe("The cluster ID in hashed format (kc_<hash>)"),
+  type: KubernetesClusterCreateResponseType$zodSchema,
 });
 
 /**

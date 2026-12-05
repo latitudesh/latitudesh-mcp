@@ -61,13 +61,9 @@ export const PostTeamRequest$zodSchema: z.ZodType<PostTeamRequest> = z.object({
   data: z.lazy(() => PostTeamData2$zodSchema),
 });
 
-export type PostTeamMeta = { session_token?: string | undefined };
+export type PostTeamMeta = {};
 
-export const PostTeamMeta$zodSchema: z.ZodType<PostTeamMeta> = z.object({
-  session_token: z.string().optional().describe(
-    "Create-only session token to authenticate follow-up requests against the new team",
-  ),
-});
+export const PostTeamMeta$zodSchema: z.ZodType<PostTeamMeta> = z.object({});
 
 /**
  * Created

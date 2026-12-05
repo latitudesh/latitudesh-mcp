@@ -3,11 +3,11 @@
  */
 
 import { objectStoragePostStorageAccessKeys } from "../../funcs/objectStoragePostStorageAccessKeys.js";
-import { PostStorageAccessKeysRequest$zodSchema } from "../../models/poststorageaccesskeysop.js";
+import { ObjectStorageAccessKeyPayload$zodSchema } from "../../models/objectstorageaccesskeypayload.js";
 import { formatResult, ToolDefinition } from "../tools.js";
 
 const args = {
-  request: PostStorageAccessKeysRequest$zodSchema,
+  request: ObjectStorageAccessKeyPayload$zodSchema,
 };
 
 export const tool$objectStoragePostStorageAccessKeys: ToolDefinition<

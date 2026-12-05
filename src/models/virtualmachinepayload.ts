@@ -88,7 +88,9 @@ export const VirtualMachinePayloadAttributes$zodSchema: z.ZodType<
   site: z.string().default("DAL").nullable().describe(
     "Site/region slug where the VM is provisioned (e.g. DAL, SAO). Defaults to DAL when omitted.",
   ),
-  ssh_keys: z.array(z.string()).nullable().optional(),
+  ssh_keys: z.array(z.string()).nullable().optional().describe(
+    "IDs of the SSH keys to authorize on the VM. When SSH keys are sent the VM gets no password.",
+  ),
   tags: z.array(z.string()).nullable().optional().describe(
     "Array of tag IDs to assign to the VM.",
   ),

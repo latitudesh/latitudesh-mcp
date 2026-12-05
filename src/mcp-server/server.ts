@@ -70,10 +70,15 @@ import { tool$firewallsList } from "./tools/firewallsList.js";
 import { tool$firewallsListAssignments } from "./tools/firewallsListAssignments.js";
 import { tool$firewallsUpdate } from "./tools/firewallsUpdate.js";
 import { tool$inferenceDeleteInferenceApiKey } from "./tools/inferenceDeleteInferenceApiKey.js";
+import { tool$inferenceDeleteInferenceEndpoint } from "./tools/inferenceDeleteInferenceEndpoint.js";
 import { tool$inferenceGetInferenceApiKeys } from "./tools/inferenceGetInferenceApiKeys.js";
+import { tool$inferenceGetInferenceEndpoint } from "./tools/inferenceGetInferenceEndpoint.js";
+import { tool$inferenceGetInferenceEndpoints } from "./tools/inferenceGetInferenceEndpoints.js";
 import { tool$inferenceGetInferenceModels } from "./tools/inferenceGetInferenceModels.js";
 import { tool$inferenceGetInferenceUsage } from "./tools/inferenceGetInferenceUsage.js";
+import { tool$inferencePatchInferenceEndpoint } from "./tools/inferencePatchInferenceEndpoint.js";
 import { tool$inferencePostInferenceApiKey } from "./tools/inferencePostInferenceApiKey.js";
+import { tool$inferencePostInferenceEndpoint } from "./tools/inferencePostInferenceEndpoint.js";
 import { tool$ipAddressesGet } from "./tools/ipAddressesGet.js";
 import { tool$ipAddressesList } from "./tools/ipAddressesList.js";
 import { tool$kubernetesClustersCreateKubernetesCluster } from "./tools/kubernetesClustersCreateKubernetesCluster.js";
@@ -119,6 +124,7 @@ import { tool$objectStorageGetStorageBucketMetrics } from "./tools/objectStorage
 import { tool$objectStorageGetStorageBuckets } from "./tools/objectStorageGetStorageBuckets.js";
 import { tool$objectStorageGetStorageUsage } from "./tools/objectStorageGetStorageUsage.js";
 import { tool$objectStoragePatchStorageBucketLifecycleRule } from "./tools/objectStoragePatchStorageBucketLifecycleRule.js";
+import { tool$objectStoragePatchStorageBuckets } from "./tools/objectStoragePatchStorageBuckets.js";
 import { tool$objectStoragePostStorageAccessKeys } from "./tools/objectStoragePostStorageAccessKeys.js";
 import { tool$objectStoragePostStorageBucketLifecycleRules } from "./tools/objectStoragePostStorageBucketLifecycleRules.js";
 import { tool$objectStoragePostStorageBuckets } from "./tools/objectStoragePostStorageBuckets.js";
@@ -230,7 +236,9 @@ import { tool$virtualMachinesDestroyVirtualMachineNetworkAttachment } from "./to
 import { tool$virtualMachinesGet } from "./tools/virtualMachinesGet.js";
 import { tool$virtualMachinesList } from "./tools/virtualMachinesList.js";
 import { tool$virtualMachinesListVirtualMachineNetworkAttachments } from "./tools/virtualMachinesListVirtualMachineNetworkAttachments.js";
+import { tool$virtualMachinesLockVirtualMachine } from "./tools/virtualMachinesLockVirtualMachine.js";
 import { tool$virtualMachinesShowVirtualMachineMetrics } from "./tools/virtualMachinesShowVirtualMachineMetrics.js";
+import { tool$virtualMachinesUnlockVirtualMachine } from "./tools/virtualMachinesUnlockVirtualMachine.js";
 import { tool$virtualMachinesUpdateVirtualMachine } from "./tools/virtualMachinesUpdateVirtualMachine.js";
 import { tool$virtualNetworksDelete } from "./tools/virtualNetworksDelete.js";
 
@@ -248,7 +256,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "Latitudesh",
-    version: "0.5.0",
+    version: "0.5.1",
   });
 
   const getClient = deps.getSDK || (() =>
@@ -304,6 +312,11 @@ export function createMCPServer(deps: {
   tool(tool$inferencePostInferenceApiKey);
   tool(tool$inferenceDeleteInferenceApiKey);
   tool(tool$inferenceGetInferenceUsage);
+  tool(tool$inferenceGetInferenceEndpoints);
+  tool(tool$inferencePostInferenceEndpoint);
+  tool(tool$inferenceGetInferenceEndpoint);
+  tool(tool$inferenceDeleteInferenceEndpoint);
+  tool(tool$inferencePatchInferenceEndpoint);
   tool(tool$baselinesPreviewGetBaselines);
   tool(tool$baselinesPreviewCreateBaseline);
   tool(tool$baselinesPreviewGetBaseline);
@@ -393,6 +406,7 @@ export function createMCPServer(deps: {
   tool(tool$objectStoragePostStorageBuckets);
   tool(tool$objectStorageGetStorageBucket);
   tool(tool$objectStorageDeleteStorageBuckets);
+  tool(tool$objectStoragePatchStorageBuckets);
   tool(tool$objectStorageGetStorageBucketLifecycleRules);
   tool(tool$objectStoragePostStorageBucketLifecycleRules);
   tool(tool$objectStorageGetStorageBucketLifecycleRule);
@@ -483,6 +497,8 @@ export function createMCPServer(deps: {
   tool(tool$virtualMachinesListVirtualMachineNetworkAttachments);
   tool(tool$virtualMachinesCreateVirtualMachineNetworkAttachment);
   tool(tool$virtualMachinesDestroyVirtualMachineNetworkAttachment);
+  tool(tool$virtualMachinesLockVirtualMachine);
+  tool(tool$virtualMachinesUnlockVirtualMachine);
   tool(tool$virtualMachineBackupsListForVirtualMachine);
   tool(tool$virtualMachineBackupsCreateForVirtualMachine);
   tool(tool$virtualMachineBackupsList);

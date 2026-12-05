@@ -3,23 +3,41 @@
  */
 
 import * as z from "zod";
-import { ErrorObject, ErrorObject$zodSchema } from "./errorobject.js";
 import { ObjectStorages, ObjectStorages$zodSchema } from "./objectstorages.js";
 
-export type GetStorageBucketsRequest = { filterProject?: string | undefined };
+export type GetStorageBucketsRequest = {
+  filterProject?: string | undefined;
+  filterName?: string | undefined;
+  pageSize?: number | undefined;
+  pageNumber?: number | undefined;
+  statsTotal?: string | undefined;
+  extraFieldsObjectStorages?: string | undefined;
+};
 
 export const GetStorageBucketsRequest$zodSchema: z.ZodType<
   GetStorageBucketsRequest
 > = z.object({
+  extraFieldsObjectStorages: z.string().describe(
+    "The `credentials` are provided as extra attributes that are lazy loaded. Only storages where the requesting user is the creator will include them. To request, set `extra_fields[object_storages]=credentials` in the query string.",
+  ).optional(),
+  filterName: z.string().describe(
+    "The name to filter by (case-insensitive exact match)",
+  ).optional(),
   filterProject: z.string().describe("The project ID or Slug to filter by")
     .optional(),
+  pageNumber: z.int().default(1).describe(
+    "Page number to return (starts at 1)",
+  ),
+  pageSize: z.int().default(50).describe("Number of items to return per page"),
+  statsTotal: z.string().describe(
+    "Request aggregate stats in the response `meta`. Use `count` to get the total number of records, returned as `meta.stats.total.count`.",
+  ).optional(),
 });
 
-export type GetStorageBucketsResponse = ObjectStorages | ErrorObject;
+export type GetStorageBucketsResponse = { Result: ObjectStorages };
 
 export const GetStorageBucketsResponse$zodSchema: z.ZodType<
   GetStorageBucketsResponse
-> = z.union([
-  ObjectStorages$zodSchema,
-  ErrorObject$zodSchema,
-]);
+> = z.object({
+  Result: ObjectStorages$zodSchema,
+});

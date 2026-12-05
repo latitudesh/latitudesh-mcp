@@ -109,6 +109,9 @@ export const ManagedDatabaseAttributesCredentials$zodSchema: z.ZodType<
   username: z.string().optional(),
 });
 
+/**
+ * Omitted on list.
+ */
 export type ManagedDatabaseAttributesRecovery = {
   enabled?: boolean | null | undefined;
 };
@@ -117,7 +120,7 @@ export const ManagedDatabaseAttributesRecovery$zodSchema: z.ZodType<
   ManagedDatabaseAttributesRecovery
 > = z.object({
   enabled: z.boolean().nullable().optional(),
-});
+}).describe("Omitted on list.");
 
 export type Supabase = { enabled?: boolean | undefined };
 
@@ -150,7 +153,7 @@ export const ManagedDatabaseAttributesAttributes$zodSchema: z.ZodType<
   ManagedDatabaseAttributesAttributes
 > = z.object({
   backup: z.record(z.string(), z.any()).optional().describe(
-    "Scheduled backup configuration",
+    "Scheduled backup configuration. On list, only `enabled` is returned.",
   ),
   created_at: z.string().nullable().optional(),
   credentials: z.lazy(() => ManagedDatabaseAttributesCredentials$zodSchema)
@@ -159,20 +162,22 @@ export const ManagedDatabaseAttributesAttributes$zodSchema: z.ZodType<
   name: z.string().optional(),
   namespace: z.string().nullable().optional(),
   parameters: z.record(z.string(), z.string()).optional().describe(
-    "Custom PostgreSQL parameters",
+    "Custom PostgreSQL parameters. Omitted on list.",
   ),
   plan: z.lazy(() => ManagedDatabaseAttributesPlan$zodSchema).optional(),
   play_url: z.string().nullable().optional(),
   pooler: z.record(z.string(), z.any()).optional().describe(
-    "PgBouncer pooler configuration",
+    "PgBouncer pooler configuration. Omitted on list.",
   ),
   project: ProjectInclude$zodSchema.optional(),
-  recovery: z.lazy(() => ManagedDatabaseAttributesRecovery$zodSchema)
-    .optional(),
+  recovery: z.lazy(() => ManagedDatabaseAttributesRecovery$zodSchema).optional()
+    .describe("Omitted on list."),
   region: z.lazy(() => ManagedDatabaseAttributesRegion$zodSchema).optional(),
   specs: z.lazy(() => ManagedDatabaseAttributesSpecs$zodSchema).nullable()
     .optional(),
-  status: z.string().optional(),
+  status: z.string().optional().describe(
+    "On show, derived from database health: `running` (all instances ready), `degraded` (some instances ready), `restoring` (restore from backup in progress), `provisioning`, `error` (no instance ready), `deleting`, `not_found` or `unknown`. On list, derived from the inventory status: `running`, `provisioning`, `stopped` or `error`. Treat as an open string; new values may be added.",
+  ),
   supabase: z.lazy(() => Supabase$zodSchema).optional(),
   team: TeamInclude$zodSchema.optional(),
   trusted_sources: z.array(z.string()).optional().describe(

@@ -77,7 +77,7 @@ export const ElasticIpDataStatus$zodSchema = z.enum([
 export type ElasticIpDataServer = {
   id?: string | undefined;
   hostname?: string | undefined;
-  primary_ipv4?: string | undefined;
+  primary_ipv4?: string | null | undefined;
   operating_system?: string | null | undefined;
 };
 
@@ -86,7 +86,7 @@ export const ElasticIpDataServer$zodSchema: z.ZodType<ElasticIpDataServer> = z
     hostname: z.string().optional(),
     id: z.string().optional(),
     operating_system: z.string().nullable().optional(),
-    primary_ipv4: z.string().optional(),
+    primary_ipv4: z.string().nullable().optional(),
   }).describe(
     "The server this Elastic IP is assigned to. Returns null when the Elastic IP is not assigned to a server or when the assigned server is not active (e.g., decommissioning or deleted).",
   );
@@ -149,7 +149,7 @@ export type ElasticIpDataAttributes = {
   status?: ElasticIpDataStatus | undefined;
   created_at?: string | undefined;
   server?: ElasticIpDataServer | null | undefined;
-  project?: ElasticIpDataProject | undefined;
+  project?: ElasticIpDataProject | null | undefined;
   region?: ElasticIpDataRegion | null | undefined;
 };
 
@@ -169,9 +169,8 @@ export const ElasticIpDataAttributes$zodSchema: z.ZodType<
   prefix_length: z.int().optional().describe(
     "The prefix length (e.g., 32 for a single IP)",
   ),
-  project: z.lazy(() => ElasticIpDataProject$zodSchema).optional().describe(
-    "The project this Elastic IP belongs to",
-  ),
+  project: z.lazy(() => ElasticIpDataProject$zodSchema).nullable().optional()
+    .describe("The project this Elastic IP belongs to"),
   region: z.lazy(() => ElasticIpDataRegion$zodSchema).nullable().optional()
     .describe("The region where this Elastic IP is located"),
   server: z.lazy(() => ElasticIpDataServer$zodSchema).nullable().optional()

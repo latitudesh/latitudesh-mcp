@@ -49,17 +49,6 @@ export const DeployConfigFilesystem$zodSchema = z.enum([
   "ext4",
 ]);
 
-export const DeployConfigBios = {
-  Enabled: "enabled",
-  Disabled: "disabled",
-} as const;
-export type DeployConfigBios = ClosedEnum<typeof DeployConfigBios>;
-
-export const DeployConfigBios$zodSchema = z.enum([
-  "enabled",
-  "disabled",
-]);
-
 export type DiskLayout = {
   count: number;
   role: DeployConfigRole;
@@ -88,16 +77,11 @@ export type DeployConfigAttributes = {
   persistent_netboot?: boolean | null | undefined;
   public_network?: boolean | null | undefined;
   public_network_id?: string | null | undefined;
-  bios?: { [k: string]: DeployConfigBios } | null | undefined;
 };
 
 export const DeployConfigAttributes$zodSchema: z.ZodType<
   DeployConfigAttributes
 > = z.object({
-  bios: z.record(z.string(), DeployConfigBios$zodSchema).nullable().optional()
-    .describe(
-      "Custom BIOS settings applied on the last reinstall, reapplied on the next one unless it sends `bios`. Keys are BIOS setting names (e.g. `cpu_virtualization`), values are `enabled` or `disabled`.",
-    ),
   disk_layout: z.array(z.lazy(() => DiskLayout$zodSchema)).nullable()
     .optional(),
   hostname: z.string().optional(),

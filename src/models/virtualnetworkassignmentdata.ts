@@ -40,6 +40,7 @@ export type VirtualNetworkAssignmentDataAttributes = {
   description?: string | undefined;
   status?: string | undefined;
   server?: VirtualNetworkAssignmentDataServer | undefined;
+  server_id?: string | null | undefined;
 };
 
 export const VirtualNetworkAssignmentDataAttributes$zodSchema: z.ZodType<
@@ -47,6 +48,7 @@ export const VirtualNetworkAssignmentDataAttributes$zodSchema: z.ZodType<
 > = z.object({
   description: z.string().optional(),
   server: z.lazy(() => VirtualNetworkAssignmentDataServer$zodSchema).optional(),
+  server_id: z.string().nullable().optional(),
   status: z.string().optional(),
   vid: z.int().optional(),
   virtual_network_id: z.string().optional(),
