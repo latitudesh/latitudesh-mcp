@@ -17,13 +17,22 @@ export const GetProjectSshKeyRequest$zodSchema: z.ZodType<
   ssh_key_id: z.string(),
 });
 
+export type GetProjectSshKeyMeta = {};
+
+export const GetProjectSshKeyMeta$zodSchema: z.ZodType<GetProjectSshKeyMeta> = z
+  .object({});
+
 /**
  * Success
  */
-export type GetProjectSshKeyResponse = { data?: SshKeyData | undefined };
+export type GetProjectSshKeyResponse = {
+  data?: SshKeyData | undefined;
+  meta?: GetProjectSshKeyMeta | undefined;
+};
 
 export const GetProjectSshKeyResponse$zodSchema: z.ZodType<
   GetProjectSshKeyResponse
 > = z.object({
   data: SshKeyData$zodSchema.optional(),
+  meta: z.lazy(() => GetProjectSshKeyMeta$zodSchema).optional(),
 }).describe("Success");

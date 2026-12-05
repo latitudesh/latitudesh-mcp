@@ -6,152 +6,16 @@ import * as z from "zod";
 import { ClosedEnum } from "../types/enums.js";
 import { ErrorObject, ErrorObject$zodSchema } from "./errorobject.js";
 
-export const PostStorageAccessKeysTypeRequestBody = {
+export const PostStorageAccessKeysType = {
   AccessKeys: "access_keys",
 } as const;
-export type PostStorageAccessKeysTypeRequestBody = ClosedEnum<
-  typeof PostStorageAccessKeysTypeRequestBody
+export type PostStorageAccessKeysType = ClosedEnum<
+  typeof PostStorageAccessKeysType
 >;
 
-export const PostStorageAccessKeysTypeRequestBody$zodSchema = z.enum([
+export const PostStorageAccessKeysType$zodSchema = z.enum([
   "access_keys",
 ]);
-
-/**
- * Backend storage tier. `standard` provisions the key on Wasabi; `high_performance` provisions it on VAST.
- */
-export const AccessKeyStorageClass = {
-  Standard: "standard",
-  HighPerformance: "high_performance",
-} as const;
-/**
- * Backend storage tier. `standard` provisions the key on Wasabi; `high_performance` provisions it on VAST.
- */
-export type AccessKeyStorageClass = ClosedEnum<typeof AccessKeyStorageClass>;
-
-export const AccessKeyStorageClass$zodSchema = z.enum([
-  "standard",
-  "high_performance",
-]).describe(
-  "Backend storage tier. `standard` provisions the key on Wasabi; `high_performance` provisions it on VAST.",
-);
-
-/**
- * `fullaccess` grants access to all of the project's buckets. `limited_access` restricts the key to the buckets listed in `bucket_permissions`.
- */
-export const AccessScope = {
-  Fullaccess: "fullaccess",
-  LimitedAccess: "limited_access",
-} as const;
-/**
- * `fullaccess` grants access to all of the project's buckets. `limited_access` restricts the key to the buckets listed in `bucket_permissions`.
- */
-export type AccessScope = ClosedEnum<typeof AccessScope>;
-
-export const AccessScope$zodSchema = z.enum([
-  "fullaccess",
-  "limited_access",
-]).describe(
-  "`fullaccess` grants access to all of the project's buckets. `limited_access` restricts the key to the buckets listed in `bucket_permissions`.",
-);
-
-/**
- * `readonly` grants read-only access; `rw` grants read and write access.
- */
-export const Permission = {
-  Readonly: "readonly",
-  Rw: "rw",
-} as const;
-/**
- * `readonly` grants read-only access; `rw` grants read and write access.
- */
-export type Permission = ClosedEnum<typeof Permission>;
-
-export const Permission$zodSchema = z.enum([
-  "readonly",
-  "rw",
-]).describe(
-  "`readonly` grants read-only access; `rw` grants read and write access.",
-);
-
-export const PostStorageAccessKeysTypeResponse = {
-  AccessKeys: "access_keys",
-} as const;
-export type PostStorageAccessKeysTypeResponse = ClosedEnum<
-  typeof PostStorageAccessKeysTypeResponse
->;
-
-export const PostStorageAccessKeysTypeResponse$zodSchema = z.enum([
-  "access_keys",
-]);
-
-export type BucketPermission = { bucket_id: string; permission: Permission };
-
-export const BucketPermission$zodSchema: z.ZodType<BucketPermission> = z.object(
-  {
-    bucket_id: z.string().describe(
-      "Bucket (object storage) ID to grant access to.",
-    ),
-    permission: Permission$zodSchema.describe(
-      "`readonly` grants read-only access; `rw` grants read and write access.",
-    ),
-  },
-);
-
-export type PostStorageAccessKeysAttributesRequestBody = {
-  project: string;
-  storage_class: AccessKeyStorageClass;
-  name: string;
-  access_scope: AccessScope;
-  region: string;
-  bucket_permissions?: Array<BucketPermission> | undefined;
-};
-
-export const PostStorageAccessKeysAttributesRequestBody$zodSchema: z.ZodType<
-  PostStorageAccessKeysAttributesRequestBody
-> = z.object({
-  access_scope: AccessScope$zodSchema.describe(
-    "`fullaccess` grants access to all of the project's buckets. `limited_access` restricts the key to the buckets listed in `bucket_permissions`.",
-  ),
-  bucket_permissions: z.array(z.lazy(() => BucketPermission$zodSchema))
-    .optional().describe(
-      "Per-bucket permissions. Required when `access_scope` is `limited_access`; ignored for `fullaccess`.",
-    ),
-  name: z.string().describe(
-    "Name for the access key. Normalized server-side (lowercased, with special characters replaced by hyphens).",
-  ),
-  project: z.string().describe("Project ID or slug the access key belongs to."),
-  region: z.string().describe(
-    "Region slug (e.g., `DAL`, `SAO2`). Selects the VAST cluster for `high_performance` storage. Required for all requests.",
-  ),
-  storage_class: AccessKeyStorageClass$zodSchema.describe(
-    "Backend storage tier. `standard` provisions the key on Wasabi; `high_performance` provisions it on VAST.",
-  ),
-});
-
-export type PostStorageAccessKeysDataRequest = {
-  type: PostStorageAccessKeysTypeRequestBody;
-  attributes: PostStorageAccessKeysAttributesRequestBody;
-};
-
-export const PostStorageAccessKeysDataRequest$zodSchema: z.ZodType<
-  PostStorageAccessKeysDataRequest
-> = z.object({
-  attributes: z.lazy(() =>
-    PostStorageAccessKeysAttributesRequestBody$zodSchema
-  ),
-  type: PostStorageAccessKeysTypeRequestBody$zodSchema,
-});
-
-export type PostStorageAccessKeysRequest = {
-  data: PostStorageAccessKeysDataRequest;
-};
-
-export const PostStorageAccessKeysRequest$zodSchema: z.ZodType<
-  PostStorageAccessKeysRequest
-> = z.object({
-  data: z.lazy(() => PostStorageAccessKeysDataRequest$zodSchema),
-});
 
 /**
  * The newly created access key. The secret is included only in this create response and cannot be retrieved again. Field names depend on the provider: `standard` (Wasabi) returns `access_key_id` and `secret_access_key`; `high_performance` (VAST) returns `access_key` and `secret_key`.
@@ -161,7 +25,7 @@ export type AccessKey = {
   secret_access_key?: string | undefined;
   access_key?: string | undefined;
   secret_key?: string | undefined;
-  name?: string | undefined;
+  name?: string | null | undefined;
   status?: string | undefined;
   username?: string | undefined;
 };
@@ -173,7 +37,7 @@ export const AccessKey$zodSchema: z.ZodType<AccessKey> = z.object({
   access_key_id: z.string().optional().describe(
     "Access key ID (standard / Wasabi).",
   ),
-  name: z.string().optional().describe("Access key name."),
+  name: z.string().nullable().optional().describe("Access key name."),
   secret_access_key: z.string().optional().describe(
     "Secret access key (standard / Wasabi). Returned only once.",
   ),
@@ -188,42 +52,65 @@ export const AccessKey$zodSchema: z.ZodType<AccessKey> = z.object({
   "The newly created access key. The secret is included only in this create response and cannot be retrieved again. Field names depend on the provider: `standard` (Wasabi) returns `access_key_id` and `secret_access_key`; `high_performance` (VAST) returns `access_key` and `secret_key`.",
 );
 
-export type PostStorageAccessKeysAttributesResponse = {
-  access_key?: AccessKey | undefined;
+/**
+ * Provider-side IAM user the access key belongs to.
+ */
+export type PostStorageAccessKeysUser = {
+  user_id?: any | undefined;
+  username?: string | undefined;
+  arn?: string | undefined;
 };
 
-export const PostStorageAccessKeysAttributesResponse$zodSchema: z.ZodType<
-  PostStorageAccessKeysAttributesResponse
+export const PostStorageAccessKeysUser$zodSchema: z.ZodType<
+  PostStorageAccessKeysUser
+> = z.object({
+  arn: z.string().optional().describe("Provider user ARN or identifier."),
+  user_id: z.any().optional().describe(
+    "Provider user ID (a string for Wasabi, an integer for VAST).",
+  ),
+  username: z.string().optional().describe("Provider user name."),
+}).describe("Provider-side IAM user the access key belongs to.");
+
+export type PostStorageAccessKeysAttributes = {
+  access_key?: AccessKey | undefined;
+  user?: PostStorageAccessKeysUser | undefined;
+};
+
+export const PostStorageAccessKeysAttributes$zodSchema: z.ZodType<
+  PostStorageAccessKeysAttributes
 > = z.object({
   access_key: z.lazy(() => AccessKey$zodSchema).optional().describe(
     "The newly created access key. The secret is included only in this create response and cannot be retrieved again. Field names depend on the provider: `standard` (Wasabi) returns `access_key_id` and `secret_access_key`; `high_performance` (VAST) returns `access_key` and `secret_key`.",
   ),
+  user: z.lazy(() => PostStorageAccessKeysUser$zodSchema).optional().describe(
+    "Provider-side IAM user the access key belongs to.",
+  ),
 });
 
-export type PostStorageAccessKeysDataResponse = {
-  type?: PostStorageAccessKeysTypeResponse | undefined;
-  attributes?: PostStorageAccessKeysAttributesResponse | undefined;
+export type PostStorageAccessKeysData = {
+  type?: PostStorageAccessKeysType | undefined;
+  attributes?: PostStorageAccessKeysAttributes | undefined;
 };
 
-export const PostStorageAccessKeysDataResponse$zodSchema: z.ZodType<
-  PostStorageAccessKeysDataResponse
+export const PostStorageAccessKeysData$zodSchema: z.ZodType<
+  PostStorageAccessKeysData
 > = z.object({
-  attributes: z.lazy(() => PostStorageAccessKeysAttributesResponse$zodSchema)
+  attributes: z.lazy(() => PostStorageAccessKeysAttributes$zodSchema)
     .optional(),
-  type: PostStorageAccessKeysTypeResponse$zodSchema.optional(),
+  type: PostStorageAccessKeysType$zodSchema.optional(),
 });
 
 /**
  * Created
  */
 export type PostStorageAccessKeysResponseBody = {
-  data?: PostStorageAccessKeysDataResponse | undefined;
+  data?: PostStorageAccessKeysData | undefined;
 };
 
 export const PostStorageAccessKeysResponseBody$zodSchema: z.ZodType<
   PostStorageAccessKeysResponseBody
 > = z.object({
-  data: z.lazy(() => PostStorageAccessKeysDataResponse$zodSchema).optional(),
+  data: z.lazy(() => PostStorageAccessKeysData$zodSchema).optional(),
 }).describe("Created");
 
 export type PostStorageAccessKeysResponse =

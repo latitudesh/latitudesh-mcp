@@ -16,7 +16,8 @@ export const tool$virtualMachinesUpdateVirtualMachine: ToolDefinition<
   name: "virtual-machines-update-virtual-machine",
   description: `Update VM
 
-Updates a Virtual Machine's display name (hostname).
+Updates a Virtual Machine: its display name (hostname), tags or billing cycle (200), or, sent on its
+own, its \`plan\` for a vertical upgrade (202).
 `,
   annotations: {
     "title": "",

@@ -4,7 +4,6 @@
 
 import * as z from "zod";
 import { ClosedEnum } from "../types/enums.js";
-import { PlanData, PlanData$zodSchema } from "./plandata.js";
 
 /**
  * The stock level at the site to filter by
@@ -61,14 +60,3 @@ export const GetPlansRequest$zodSchema: z.ZodType<GetPlansRequest> = z.object({
     "The stock level at the site to filter by",
   ),
 });
-
-/**
- * Success
- */
-export type GetPlansResponse = { data?: Array<PlanData> | undefined };
-
-export const GetPlansResponse$zodSchema: z.ZodType<GetPlansResponse> = z.object(
-  {
-    data: z.array(PlanData$zodSchema).optional(),
-  },
-).describe("Success");

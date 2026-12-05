@@ -24,6 +24,7 @@ export type UpdateKubernetesClusterAttributes = {
   control_plane_count?: number | undefined;
   worker_plan?: string | null | undefined;
   kubernetes_version?: string | undefined;
+  worker_operating_system?: string | null | undefined;
 };
 
 export const UpdateKubernetesClusterAttributes$zodSchema: z.ZodType<
@@ -37,6 +38,9 @@ export const UpdateKubernetesClusterAttributes$zodSchema: z.ZodType<
   ),
   worker_count: z.int().optional().describe(
     "Desired number of worker nodes. Must be between 0 and 10. Mutually exclusive with control_plane_count and kubernetes_version.",
+  ),
+  worker_operating_system: z.string().nullable().optional().describe(
+    "Operating system slug for worker nodes when scaling from 0. Falls back to the worker plan default (auto-resolves to ubuntu24_ml_in_a_box for GPU plans).",
   ),
   worker_plan: z.string().nullable().optional().describe(
     "Plan slug for worker nodes. Required when scaling from 0 workers. Ignored when scaling an existing deployment.",

@@ -4,22 +4,74 @@
 
 import * as z from "zod";
 
+/**
+ * estimated_cost split by billing meter; input covers the uncached input tokens
+ */
+export type EstimatedCostByMeter = {
+  input?: string | null | undefined;
+  cached_input?: string | null | undefined;
+  output?: string | null | undefined;
+};
+
+export const EstimatedCostByMeter$zodSchema: z.ZodType<EstimatedCostByMeter> = z
+  .object({
+    cached_input: z.string().nullable().optional().describe(
+      "Estimated USD for the meter at its current price; null when its tokens have no price",
+    ),
+    input: z.string().nullable().optional().describe(
+      "Estimated USD for the meter at its current price; null when its tokens have no price",
+    ),
+    output: z.string().nullable().optional().describe(
+      "Estimated USD for the meter at its current price; null when its tokens have no price",
+    ),
+  }).describe(
+    "estimated_cost split by billing meter; input covers the uncached input tokens",
+  );
+
+/**
+ * Time to first token in milliseconds over the range, measured at the cluster gateway for streamed requests
+ */
+export type TtftMs = { p50?: number | null | undefined };
+
+export const TtftMs$zodSchema: z.ZodType<TtftMs> = z.object({
+  p50: z.int().nullable().optional().describe(
+    "Median; null when there is no streamed request",
+  ),
+}).describe(
+  "Time to first token in milliseconds over the range, measured at the cluster gateway for streamed requests",
+);
+
 export type ByModel = {
   model?: string | undefined;
   requests?: number | undefined;
   input_tokens?: number | undefined;
   output_tokens?: number | undefined;
   estimated_cost?: string | null | undefined;
+  cached_input_tokens?: number | undefined;
+  estimated_cost_by_meter?: EstimatedCostByMeter | undefined;
+  ttft_ms?: TtftMs | undefined;
 };
 
 export const ByModel$zodSchema: z.ZodType<ByModel> = z.object({
-  estimated_cost: z.string().nullable().optional().describe(
-    "Estimated USD at current model prices; null when the model has no price",
+  cached_input_tokens: z.int().optional().describe(
+    "Part of input_tokens served from the prompt cache",
   ),
-  input_tokens: z.int().optional(),
+  estimated_cost: z.string().nullable().optional().describe(
+    "Estimated USD at current model prices; null when tokens were used on a meter without a price",
+  ),
+  estimated_cost_by_meter: z.lazy(() => EstimatedCostByMeter$zodSchema)
+    .optional().describe(
+      "estimated_cost split by billing meter; input covers the uncached input tokens",
+    ),
+  input_tokens: z.int().optional().describe(
+    "Input tokens, including cached input tokens",
+  ),
   model: z.string().optional(),
   output_tokens: z.int().optional(),
   requests: z.int().optional(),
+  ttft_ms: z.lazy(() => TtftMs$zodSchema).optional().describe(
+    "Time to first token in milliseconds over the range, measured at the cluster gateway for streamed requests",
+  ),
 });
 
 export type Models = {
@@ -29,7 +81,7 @@ export type Models = {
 
 export const Models$zodSchema: z.ZodType<Models> = z.object({
   estimated_cost: z.string().nullable().optional().describe(
-    "Estimated USD at current model prices; null when the model has no price",
+    "Estimated USD at current model prices; null when tokens were used on a meter without a price",
   ),
   requests: z.int().optional(),
 });

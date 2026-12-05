@@ -7,9 +7,14 @@ import {
   ObjectStorageData,
   ObjectStorageData$zodSchema,
 } from "./objectstoragedata.js";
+import { PaginationMeta, PaginationMeta$zodSchema } from "./paginationmeta.js";
 
-export type ObjectStorages = { data?: Array<ObjectStorageData> | undefined };
+export type ObjectStorages = {
+  data?: Array<ObjectStorageData> | undefined;
+  meta?: PaginationMeta | undefined;
+};
 
 export const ObjectStorages$zodSchema: z.ZodType<ObjectStorages> = z.object({
   data: z.array(ObjectStorageData$zodSchema).optional(),
+  meta: PaginationMeta$zodSchema.optional(),
 });

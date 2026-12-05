@@ -62,13 +62,22 @@ export const PatchCurrentTeamRequest$zodSchema: z.ZodType<
   team_id: z.string(),
 });
 
+export type PatchCurrentTeamMeta = {};
+
+export const PatchCurrentTeamMeta$zodSchema: z.ZodType<PatchCurrentTeamMeta> = z
+  .object({});
+
 /**
  * Success
  */
-export type PatchCurrentTeamResponse = { data?: Team | undefined };
+export type PatchCurrentTeamResponse = {
+  data?: Team | undefined;
+  meta?: PatchCurrentTeamMeta | undefined;
+};
 
 export const PatchCurrentTeamResponse$zodSchema: z.ZodType<
   PatchCurrentTeamResponse
 > = z.object({
   data: Team$zodSchema.optional(),
+  meta: z.lazy(() => PatchCurrentTeamMeta$zodSchema).optional(),
 }).describe("Success");

@@ -62,13 +62,22 @@ export const PutProjectSshKeyRequest$zodSchema: z.ZodType<
   ssh_key_id: z.string(),
 });
 
+export type PutProjectSshKeyMeta = {};
+
+export const PutProjectSshKeyMeta$zodSchema: z.ZodType<PutProjectSshKeyMeta> = z
+  .object({});
+
 /**
  * Success
  */
-export type PutProjectSshKeyResponse = { data?: SshKeyData | undefined };
+export type PutProjectSshKeyResponse = {
+  data?: SshKeyData | undefined;
+  meta?: PutProjectSshKeyMeta | undefined;
+};
 
 export const PutProjectSshKeyResponse$zodSchema: z.ZodType<
   PutProjectSshKeyResponse
 > = z.object({
   data: SshKeyData$zodSchema.optional(),
+  meta: z.lazy(() => PutProjectSshKeyMeta$zodSchema).optional(),
 }).describe("Success");

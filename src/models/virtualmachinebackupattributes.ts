@@ -56,6 +56,7 @@ export type VirtualMachineBackupAttributesAttributes = {
   virtual_machine?: VirtualMachineBackupAttributesVirtualMachine | undefined;
   team?: TeamInclude | undefined;
   project?: ProjectInclude | undefined;
+  progress?: number | null | undefined;
 };
 
 export const VirtualMachineBackupAttributesAttributes$zodSchema: z.ZodType<
@@ -64,6 +65,9 @@ export const VirtualMachineBackupAttributesAttributes$zodSchema: z.ZodType<
   created_at: z.string().optional(),
   expires_at: z.string().nullable().optional(),
   failure_reason: z.string().nullable().optional(),
+  progress: z.int().nullable().optional().describe(
+    "Backup completion percentage (0-100) reported by the hypervisor. Null until the first progress update is recorded.",
+  ),
   project: ProjectInclude$zodSchema.optional(),
   size_bytes: z.int().nullable().optional(),
   status: VirtualMachineBackupAttributesStatus$zodSchema.optional(),

@@ -14,50 +14,62 @@ export const GetStorageAccessKeysRequest$zodSchema: z.ZodType<
 });
 
 /**
- * Access key metadata. Exact fields depend on the storage provider.
+ * Access key metadata.
  */
 export type Standard = {
-  name?: string | undefined;
+  name?: string | null | undefined;
   username?: string | undefined;
   access_key_id?: string | undefined;
   status?: string | undefined;
-  created_at?: string | undefined;
   region?: string | null | undefined;
+  buckets?: Array<string> | undefined;
+  access?: string | null | undefined;
 };
 
 export const Standard$zodSchema: z.ZodType<Standard> = z.object({
+  access: z.string().nullable().optional().describe(
+    "Access level across those buckets: `readonly`, `rw`, `fullaccess`, or `mixed_permissions` when it differs between buckets. Null for a key with no policy.",
+  ),
   access_key_id: z.string().optional(),
-  created_at: z.string().optional(),
-  name: z.string().optional(),
+  buckets: z.array(z.string()).optional().describe(
+    "Buckets the key can access.",
+  ),
+  name: z.string().nullable().optional().describe("Access key name."),
   region: z.string().nullable().optional(),
-  status: z.string().optional(),
-  username: z.string().optional(),
-}).describe(
-  "Access key metadata. Exact fields depend on the storage provider.",
-);
+  status: z.string().optional().describe("`Active` or `Inactive`."),
+  username: z.string().optional().describe(
+    "Underlying IAM user the key belongs to.",
+  ),
+}).describe("Access key metadata.");
 
 /**
- * Access key metadata. Exact fields depend on the storage provider.
+ * Access key metadata.
  */
 export type HighPerformance = {
-  name?: string | undefined;
+  name?: string | null | undefined;
   username?: string | undefined;
   access_key_id?: string | undefined;
   status?: string | undefined;
-  created_at?: string | undefined;
   region?: string | undefined;
+  buckets?: Array<string> | undefined;
+  access?: string | null | undefined;
 };
 
 export const HighPerformance$zodSchema: z.ZodType<HighPerformance> = z.object({
+  access: z.string().nullable().optional().describe(
+    "Access level across those buckets: `readonly`, `rw`, `fullaccess`, or `mixed_permissions` when it differs between buckets. Null for a key with no policy.",
+  ),
   access_key_id: z.string().optional(),
-  created_at: z.string().optional(),
-  name: z.string().optional(),
+  buckets: z.array(z.string()).optional().describe(
+    "Buckets the key can access.",
+  ),
+  name: z.string().nullable().optional().describe("Access key name."),
   region: z.string().optional(),
-  status: z.string().optional(),
-  username: z.string().optional(),
-}).describe(
-  "Access key metadata. Exact fields depend on the storage provider.",
-);
+  status: z.string().optional().describe("`Active` or `Inactive`."),
+  username: z.string().optional().describe(
+    "Underlying IAM user the key belongs to.",
+  ),
+}).describe("Access key metadata.");
 
 /**
  * Access keys grouped by storage class.

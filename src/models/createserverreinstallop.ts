@@ -122,19 +122,6 @@ export const CreateServerReinstallRaidLevel2$zodSchema = z.enum([
   "raid-10",
 ]);
 
-export const CreateServerReinstallFilesystem2 = {
-  Ext4: "ext4",
-  Xfs: "xfs",
-} as const;
-export type CreateServerReinstallFilesystem2 = ClosedEnum<
-  typeof CreateServerReinstallFilesystem2
->;
-
-export const CreateServerReinstallFilesystem2$zodSchema = z.enum([
-  "ext4",
-  "xfs",
-]);
-
 export const CreateServerReinstallBios2 = {
   Enabled: "enabled",
   Disabled: "disabled",
@@ -152,7 +139,7 @@ export type CreateServerReinstallDiskLayout2 = {
   count: number;
   role: CreateServerReinstallRole2;
   raid_level?: CreateServerReinstallRaidLevel2 | null | undefined;
-  filesystem?: CreateServerReinstallFilesystem2 | null | undefined;
+  filesystem?: string | null | undefined;
   mount_point?: string | null | undefined;
 };
 
@@ -160,7 +147,7 @@ export const CreateServerReinstallDiskLayout2$zodSchema: z.ZodType<
   CreateServerReinstallDiskLayout2
 > = z.object({
   count: z.int(),
-  filesystem: CreateServerReinstallFilesystem2$zodSchema.nullable().optional(),
+  filesystem: z.string().nullable().optional(),
   mount_point: z.string().nullable().optional(),
   raid_level: CreateServerReinstallRaidLevel2$zodSchema.nullable().optional(),
   role: CreateServerReinstallRole2$zodSchema,
@@ -185,15 +172,17 @@ export const CreateServerReinstallAttributes2$zodSchema: z.ZodType<
 > = z.object({
   bios: z.record(z.string(), CreateServerReinstallBios2$zodSchema).nullable()
     .optional().describe(
-      "**Preview.** Available to teams with custom BIOS settings enabled. Custom BIOS settings applied before the OS is installed. Keys are BIOS setting names (e.g. `cpu_virtualization`, `simultaneous_multithreading`, `iommu`, `sr_iov`); only the settings listed in the server specs `supported_bios_settings` are accepted. Values are `enabled` or `disabled`. The settings are kept and reapplied on later reinstalls that omit `bios`; send `null` or `{}` to stop applying them. The reinstall fails if the settings cannot be applied.",
+      "**Preview.** Available to teams with custom BIOS settings enabled. Custom BIOS settings applied before the OS is installed. Keys are BIOS setting names (e.g. `cpu_virtualization`, `simultaneous_multithreading`, `iommu`, `sr_iov`); only the settings listed in the server specs `supported_bios_settings` are accepted. Values are `enabled` or `disabled`. Applied only by the reinstall that sends them; they persist in the firmware, and a later reinstall that omits `bios` leaves them as they are. The reinstall fails if the settings cannot be applied.",
     ),
   disk_layout: z.array(z.lazy(() => CreateServerReinstallDiskLayout2$zodSchema))
-    .nullable().optional(),
+    .nullable().optional().describe(
+      "Per-group disk layout. Cannot be sent together with `raid` in the same request; a `raid` already stored on the server is superseded.",
+    ),
   hostname: z.string().optional().describe(
     "The server hostname to set upon reinstall",
   ),
   ipxe: z.string().nullable().optional().describe(
-    "URL where iPXE script is stored on, OR the iPXE script encoded in base64. This attribute is required when operating system iPXE is selected.",
+    "URL where iPXE script is stored on, OR the iPXE script encoded in base64. This attribute is required when operating system iPXE is selected. Scripts may include the placeholders `{{\"{{\"}} PUBLIC_IP }}`, `{{\"{{\"}} PUBLIC_GW }}` and `{{\"{{\"}} NETMASK }}`, which are rendered with the assigned server values.",
   ),
   operating_system: CreateServerReinstallOperatingSystem2$zodSchema.optional()
     .describe("The OS selected for the reinstall process"),

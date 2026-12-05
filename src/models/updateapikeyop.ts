@@ -17,12 +17,22 @@ export const UpdateApiKeyRequest$zodSchema: z.ZodType<UpdateApiKeyRequest> = z
     update_api_key: UpdateApiKey$zodSchema,
   });
 
+export type UpdateApiKeyMeta = {};
+
+export const UpdateApiKeyMeta$zodSchema: z.ZodType<UpdateApiKeyMeta> = z.object(
+  {},
+);
+
 /**
  * Success - Update name without rotating token
  */
-export type UpdateApiKeyResponse = { data?: ApiKey | undefined };
+export type UpdateApiKeyResponse = {
+  data?: ApiKey | undefined;
+  meta?: UpdateApiKeyMeta | undefined;
+};
 
 export const UpdateApiKeyResponse$zodSchema: z.ZodType<UpdateApiKeyResponse> = z
   .object({
     data: ApiKey$zodSchema.optional(),
+    meta: z.lazy(() => UpdateApiKeyMeta$zodSchema).optional(),
   }).describe("Success - Update name without rotating token");

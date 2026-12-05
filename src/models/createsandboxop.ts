@@ -28,7 +28,7 @@ export const CreateSandboxAttributes2$zodSchema: z.ZodType<
     "Environment variables set in the sandbox",
   ),
   image: z.string().optional().describe(
-    "Container image to run. The runtime default is used when omitted",
+    "Container image to run. Defaults to the Latitude sandbox image when omitted",
   ),
   name: z.string().optional().describe(
     "Name of the sandbox. Generated when omitted",

@@ -70,6 +70,7 @@ export type VirtualNetworkDataAttributes = {
   assignments_count?: number | undefined;
   tags?: Array<VirtualNetworkDataTag> | undefined;
   storage?: boolean | undefined;
+  site?: string | null | undefined;
 };
 
 export const VirtualNetworkDataAttributes$zodSchema: z.ZodType<
@@ -85,6 +86,7 @@ export const VirtualNetworkDataAttributes$zodSchema: z.ZodType<
   name: z.string().optional().describe("Name of the virtual network"),
   project: ProjectInclude$zodSchema.optional(),
   region: z.lazy(() => VirtualNetworkDataRegion$zodSchema).optional(),
+  site: z.string().nullable().optional(),
   storage: z.boolean().optional().describe(
     "Whether this is an auto-provisioned storage service VLAN",
   ),

@@ -16,7 +16,7 @@ export const tool$clustersUpdateProjectClusterRequirements: ToolDefinition<
   name: "clusters-update-project-cluster-requirements",
   description: `Change cluster requirements
 
-Applies one change to your requirements: add or remove a requirement or the checks of a block, or set what a requirement expects. Signed requirements need to be signed again. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Needs an owner, administrator or collaborator.`,
+Applies one change to your requirements: add or remove a requirement or the checks of a block, or set what a requirement expects. Signed requirements are locked and answer 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Needs an owner, administrator or collaborator.`,
   annotations: {
     "title": "",
     "destructiveHint": false,

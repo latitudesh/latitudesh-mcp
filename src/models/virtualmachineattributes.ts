@@ -19,6 +19,25 @@ export const VirtualMachineAttributesType$zodSchema = z.enum([
 ]);
 
 /**
+ * How the VM holds its public IP: `direct`, a BGP-announced address on its own NIC (every VM outside a VPC); `floating`, a public address the VPC router maps onto the private address of the VM; null when the VM has no public IP.
+ */
+export const PublicIpType = {
+  Direct: "direct",
+  Floating: "floating",
+} as const;
+/**
+ * How the VM holds its public IP: `direct`, a BGP-announced address on its own NIC (every VM outside a VPC); `floating`, a public address the VPC router maps onto the private address of the VM; null when the VM has no public IP.
+ */
+export type PublicIpType = ClosedEnum<typeof PublicIpType>;
+
+export const PublicIpType$zodSchema = z.enum([
+  "direct",
+  "floating",
+]).describe(
+  "How the VM holds its public IP: `direct`, a BGP-announced address on its own NIC (every VM outside a VPC); `floating`, a public address the VPC router maps onto the private address of the VM; null when the VM has no public IP.",
+);
+
+/**
  * Features supported by this operating system
  */
 export type VirtualMachineAttributesFeatures = {
@@ -120,7 +139,9 @@ export type VirtualMachineAttributesCredentials = {
 export const VirtualMachineAttributesCredentials$zodSchema: z.ZodType<
   VirtualMachineAttributesCredentials
 > = z.object({
-  host: z.string().nullable().optional(),
+  host: z.string().nullable().optional().describe(
+    "The address to connect to the VM.",
+  ),
   password: z.string().nullable().optional(),
   ssh_keys: z.array(z.lazy(() => VirtualMachineAttributesSshKey$zodSchema))
     .nullable().optional(),
@@ -198,6 +219,23 @@ export const VirtualMachineAttributesTag$zodSchema: z.ZodType<
   name: z.string().optional(),
 });
 
+/**
+ * The VPC this virtual machine is in and its private address there, or null
+ */
+export type VirtualMachineAttributesVpc = {
+  id?: string | undefined;
+  private_ipv4?: string | undefined;
+};
+
+export const VirtualMachineAttributesVpc$zodSchema: z.ZodType<
+  VirtualMachineAttributesVpc
+> = z.object({
+  id: z.string().optional(),
+  private_ipv4: z.string().optional(),
+}).describe(
+  "The VPC this virtual machine is in and its private address there, or null",
+);
+
 export type VirtualMachineAttributesAttributes = {
   name?: string | undefined;
   created_at?: string | undefined;
@@ -216,6 +254,9 @@ export type VirtualMachineAttributesAttributes = {
   project?: ProjectInclude | undefined;
   apply_network_on_boot?: boolean | undefined;
   pending_restart?: boolean | undefined;
+  public_ip_type?: PublicIpType | null | undefined;
+  vpc?: VirtualMachineAttributesVpc | null | undefined;
+  locked?: boolean | undefined;
 };
 
 export const VirtualMachineAttributesAttributes$zodSchema: z.ZodType<
@@ -230,6 +271,9 @@ export const VirtualMachineAttributesAttributes$zodSchema: z.ZodType<
     .nullable().optional().describe(
       "SSH credentials for connecting to the virtual machine. Only available when the VM is running. Opt-in extra field: request via `extra_fields[virtual_machines]=credentials`.",
     ),
+  locked: z.boolean().optional().describe(
+    "Whether the VM is locked. A locked VM cannot be updated, deleted, powered on/off, rebooted, or have networks attached/detached until it is unlocked.",
+  ),
   marketplace_app: z.lazy(() =>
     VirtualMachineAttributesMarketplaceApp$zodSchema
   ).nullable().optional().describe(
@@ -247,6 +291,9 @@ export const VirtualMachineAttributesAttributes$zodSchema: z.ZodType<
   plan: z.lazy(() => VirtualMachineAttributesPlan$zodSchema).optional(),
   primary_ipv4: z.string().nullable().optional(),
   project: ProjectInclude$zodSchema.optional(),
+  public_ip_type: PublicIpType$zodSchema.nullable().optional().describe(
+    "How the VM holds its public IP: `direct`, a BGP-announced address on its own NIC (every VM outside a VPC); `floating`, a public address the VPC router maps onto the private address of the VM; null when the VM has no public IP.",
+  ),
   site: z.string().nullable().optional(),
   specs: z.lazy(() => VirtualMachineAttributesSpecs$zodSchema).optional(),
   status: z.string().optional().describe(
@@ -257,6 +304,10 @@ export const VirtualMachineAttributesAttributes$zodSchema: z.ZodType<
   user_data: z.string().nullable().optional().describe(
     "Encoded ID of the user data record applied to this VM, if any",
   ),
+  vpc: z.lazy(() => VirtualMachineAttributesVpc$zodSchema).nullable().optional()
+    .describe(
+      "The VPC this virtual machine is in and its private address there, or null",
+    ),
 });
 
 export type VirtualMachineAttributes = {

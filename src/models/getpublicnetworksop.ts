@@ -3,8 +3,6 @@
  */
 
 import * as z from "zod";
-import { ErrorObject, ErrorObject$zodSchema } from "./errorobject.js";
-import { PublicNetworks, PublicNetworks$zodSchema } from "./publicnetworks.js";
 
 export type GetPublicNetworksRequest = {
   filterProject?: string | undefined;
@@ -17,12 +15,3 @@ export const GetPublicNetworksRequest$zodSchema: z.ZodType<
   filterProject: z.string().optional(),
   filterSite: z.string().optional(),
 });
-
-export type GetPublicNetworksResponse = PublicNetworks | ErrorObject;
-
-export const GetPublicNetworksResponse$zodSchema: z.ZodType<
-  GetPublicNetworksResponse
-> = z.union([
-  PublicNetworks$zodSchema,
-  ErrorObject$zodSchema,
-]);

@@ -22,12 +22,16 @@ export const StoragePlanDataType$zodSchema = z.enum([
   "storage_plans",
 ]);
 
-export type StoragePlanDataPricing = { month?: number | undefined };
+export type StoragePlanDataPricing = {
+  month?: number | undefined;
+  year?: number | null | undefined;
+};
 
 export const StoragePlanDataPricing$zodSchema: z.ZodType<
   StoragePlanDataPricing
 > = z.object({
   month: z.number().optional(),
+  year: z.number().nullable().optional(),
 });
 
 export type StoragePlanDataRegion = {

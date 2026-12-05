@@ -100,13 +100,13 @@ export const BaselineDataUserData$zodSchema: z.ZodType<BaselineDataUserData> = z
   }).describe("User data the baseline expects to run on first boot");
 
 /**
- * Expected BIOS settings, keyed by setting id
+ * Expected BIOS settings, keyed by setting id. New baselines accept only 'enabled' or 'disabled' values
  */
-export type BaselineDataBios = {};
+export type Bios = {};
 
-export const BaselineDataBios$zodSchema: z.ZodType<BaselineDataBios> = z.object(
-  {},
-).describe("Expected BIOS settings, keyed by setting id");
+export const Bios$zodSchema: z.ZodType<Bios> = z.object({}).describe(
+  "Expected BIOS settings, keyed by setting id. New baselines accept only 'enabled' or 'disabled' values",
+);
 
 export type BaselineDataAttributes = {
   name?: string | undefined;
@@ -118,15 +118,15 @@ export type BaselineDataAttributes = {
   user_data?: BaselineDataUserData | null | undefined;
   disk_layout?: Array<BaselineDiskLayoutGroup> | undefined;
   raid?: Raid | null | undefined;
-  bios?: BaselineDataBios | undefined;
+  bios?: Bios | undefined;
   created_at?: string | null | undefined;
 };
 
 export const BaselineDataAttributes$zodSchema: z.ZodType<
   BaselineDataAttributes
 > = z.object({
-  bios: z.lazy(() => BaselineDataBios$zodSchema).optional().describe(
-    "Expected BIOS settings, keyed by setting id",
+  bios: z.lazy(() => Bios$zodSchema).optional().describe(
+    "Expected BIOS settings, keyed by setting id. New baselines accept only 'enabled' or 'disabled' values",
   ),
   created_at: z.string().nullable().optional().describe(
     "Date the baseline was created",

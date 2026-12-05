@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod";
+import { SshKeys, SshKeys$zodSchema } from "./sshkeys.js";
 
 export type GetSshKeysRequest = {
   filterProject?: string | undefined;
@@ -22,9 +23,20 @@ export const GetSshKeysRequest$zodSchema: z.ZodType<GetSshKeysRequest> = z
     filterTags: z.string().describe(
       "The tags ids to filter by, separated by comma, e.g. `filter[tags]=tag_1,tag_2`will return ssh keys with `tag_1` AND `tag_2`",
     ).optional(),
-    pageNumber: z.int().describe("Page number for pagination").optional(),
-    pageSize: z.int().describe("Number of items per page").optional(),
+    pageNumber: z.int().default(1).describe(
+      "Page number to return (starts at 1)",
+    ),
+    pageSize: z.int().default(20).describe(
+      "Number of items to return per page",
+    ),
     statsTotal: z.string().describe(
       "Request aggregate stats in the response `meta`. Use `count` to get the total number of records, returned as `meta.stats.total.count`.",
     ).optional(),
+  });
+
+export type GetSshKeysResponse = { Result: SshKeys };
+
+export const GetSshKeysResponse$zodSchema: z.ZodType<GetSshKeysResponse> = z
+  .object({
+    Result: SshKeys$zodSchema,
   });

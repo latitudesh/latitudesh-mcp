@@ -3,88 +3,26 @@
  */
 
 import * as z from "zod";
-import { ClosedEnum } from "../types/enums.js";
 import { ErrorObject, ErrorObject$zodSchema } from "./errorobject.js";
 import {
   LifecycleRuleData,
   LifecycleRuleData$zodSchema,
 } from "./lifecycleruledata.js";
-
-export const PostStorageBucketLifecycleRulesType = {
-  LifecycleRules: "lifecycle_rules",
-} as const;
-export type PostStorageBucketLifecycleRulesType = ClosedEnum<
-  typeof PostStorageBucketLifecycleRulesType
->;
-
-export const PostStorageBucketLifecycleRulesType$zodSchema = z.enum([
-  "lifecycle_rules",
-]);
-
-export type PostStorageBucketLifecycleRulesAttributes = {
-  name: string;
-  enabled?: boolean | undefined;
-  prefix?: string | null | undefined;
-  expiration_days: number;
-  noncurrent_days?: number | null | undefined;
-  abort_mpu_days_after_initiation?: number | null | undefined;
-};
-
-export const PostStorageBucketLifecycleRulesAttributes$zodSchema: z.ZodType<
-  PostStorageBucketLifecycleRulesAttributes
-> = z.object({
-  abort_mpu_days_after_initiation: z.int().nullable().optional().describe(
-    "Number of days after initiation to abort incomplete multipart uploads",
-  ),
-  enabled: z.boolean().default(true).describe(
-    "Whether the rule is active. Defaults to true if not specified.",
-  ),
-  expiration_days: z.int().describe(
-    "Number of days after object creation when the object expires and is automatically deleted",
-  ),
-  name: z.string().describe("Name of the lifecycle rule"),
-  noncurrent_days: z.int().nullable().optional().describe(
-    "Number of days after which noncurrent object versions expire (for versioned buckets)",
-  ),
-  prefix: z.string().nullable().optional().describe(
-    "Object key prefix to filter which objects the rule applies to. If not specified, the rule applies to all objects in the bucket.",
-  ),
-});
-
-export type PostStorageBucketLifecycleRulesData = {
-  type: PostStorageBucketLifecycleRulesType;
-  attributes: PostStorageBucketLifecycleRulesAttributes;
-};
-
-export const PostStorageBucketLifecycleRulesData$zodSchema: z.ZodType<
-  PostStorageBucketLifecycleRulesData
-> = z.object({
-  attributes: z.lazy(() => PostStorageBucketLifecycleRulesAttributes$zodSchema),
-  type: PostStorageBucketLifecycleRulesType$zodSchema,
-});
-
-export type PostStorageBucketLifecycleRulesRequestBody = {
-  data: PostStorageBucketLifecycleRulesData;
-};
-
-export const PostStorageBucketLifecycleRulesRequestBody$zodSchema: z.ZodType<
-  PostStorageBucketLifecycleRulesRequestBody
-> = z.object({
-  data: z.lazy(() => PostStorageBucketLifecycleRulesData$zodSchema),
-});
+import {
+  LifecycleRulePayload,
+  LifecycleRulePayload$zodSchema,
+} from "./lifecyclerulepayload.js";
 
 export type PostStorageBucketLifecycleRulesRequest = {
   bucket_id: string;
-  RequestBody: PostStorageBucketLifecycleRulesRequestBody;
+  lifecycle_rule_payload: LifecycleRulePayload;
 };
 
 export const PostStorageBucketLifecycleRulesRequest$zodSchema: z.ZodType<
   PostStorageBucketLifecycleRulesRequest
 > = z.object({
-  RequestBody: z.lazy(() =>
-    PostStorageBucketLifecycleRulesRequestBody$zodSchema
-  ),
   bucket_id: z.string().describe("The object storage bucket ID"),
+  lifecycle_rule_payload: LifecycleRulePayload$zodSchema,
 });
 
 /**

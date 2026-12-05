@@ -62,13 +62,98 @@ export const CreateBaselineRaid2$zodSchema = z.enum([
   "RAID level for the default disk layout. With 4 or more disks (or a hardware RAID boot disk) the OS stays on the boot disk or a RAID 1 mirror and the remaining disks form the data array at /data at this level; with 2-3 disks the level applies to the OS across all disks. 'raid-10' is data-only, needs at least 4 data disks and is applied only at locations with the `raid_ten` feature. Mutually exclusive with disk_layout",
 );
 
+export const CpuVirtualization2 = {
+  Enabled: "enabled",
+  Disabled: "disabled",
+} as const;
+export type CpuVirtualization2 = ClosedEnum<typeof CpuVirtualization2>;
+
+export const CpuVirtualization2$zodSchema = z.enum([
+  "enabled",
+  "disabled",
+]);
+
+export const SimultaneousMultithreading2 = {
+  Enabled: "enabled",
+  Disabled: "disabled",
+} as const;
+export type SimultaneousMultithreading2 = ClosedEnum<
+  typeof SimultaneousMultithreading2
+>;
+
+export const SimultaneousMultithreading2$zodSchema = z.enum([
+  "enabled",
+  "disabled",
+]);
+
+export const Iommu2 = {
+  Enabled: "enabled",
+  Disabled: "disabled",
+} as const;
+export type Iommu2 = ClosedEnum<typeof Iommu2>;
+
+export const Iommu2$zodSchema = z.enum([
+  "enabled",
+  "disabled",
+]);
+
+export const SrIov2 = {
+  Enabled: "enabled",
+  Disabled: "disabled",
+} as const;
+export type SrIov2 = ClosedEnum<typeof SrIov2>;
+
+export const SrIov2$zodSchema = z.enum([
+  "enabled",
+  "disabled",
+]);
+
+export const ProcessorCStates2 = {
+  Enabled: "enabled",
+  Disabled: "disabled",
+} as const;
+export type ProcessorCStates2 = ClosedEnum<typeof ProcessorCStates2>;
+
+export const ProcessorCStates2$zodSchema = z.enum([
+  "enabled",
+  "disabled",
+]);
+
+export const TurboBoost2 = {
+  Enabled: "enabled",
+  Disabled: "disabled",
+} as const;
+export type TurboBoost2 = ClosedEnum<typeof TurboBoost2>;
+
+export const TurboBoost2$zodSchema = z.enum([
+  "enabled",
+  "disabled",
+]);
+
 /**
- * Expected BIOS settings, keyed by setting id
+ * Expected BIOS settings, keyed by setting id. Each value is the string 'enabled' or 'disabled'. Whether a server supports a setting is checked when the baseline is delivered
  */
-export type CreateBaselineBios2 = {};
+export type CreateBaselineBios2 = {
+  cpu_virtualization?: CpuVirtualization2 | undefined;
+  simultaneous_multithreading?: SimultaneousMultithreading2 | undefined;
+  iommu?: Iommu2 | undefined;
+  sr_iov?: SrIov2 | undefined;
+  processor_c_states?: ProcessorCStates2 | undefined;
+  turbo_boost?: TurboBoost2 | undefined;
+};
 
 export const CreateBaselineBios2$zodSchema: z.ZodType<CreateBaselineBios2> = z
-  .object({}).describe("Expected BIOS settings, keyed by setting id");
+  .object({
+    cpu_virtualization: CpuVirtualization2$zodSchema.optional(),
+    iommu: Iommu2$zodSchema.optional(),
+    processor_c_states: ProcessorCStates2$zodSchema.optional(),
+    simultaneous_multithreading: SimultaneousMultithreading2$zodSchema
+      .optional(),
+    sr_iov: SrIov2$zodSchema.optional(),
+    turbo_boost: TurboBoost2$zodSchema.optional(),
+  }).describe(
+    "Expected BIOS settings, keyed by setting id. Each value is the string 'enabled' or 'disabled'. Whether a server supports a setting is checked when the baseline is delivered",
+  );
 
 export type CreateBaselineAttributes2 = {
   name: string;
@@ -87,7 +172,7 @@ export const CreateBaselineAttributes2$zodSchema: z.ZodType<
   CreateBaselineAttributes2
 > = z.object({
   bios: z.lazy(() => CreateBaselineBios2$zodSchema).optional().describe(
-    "Expected BIOS settings, keyed by setting id",
+    "Expected BIOS settings, keyed by setting id. Each value is the string 'enabled' or 'disabled'. Whether a server supports a setting is checked when the baseline is delivered",
   ),
   description: z.string().nullable().optional().describe(
     "Description of the baseline",

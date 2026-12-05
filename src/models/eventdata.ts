@@ -60,14 +60,6 @@ export const Target$zodSchema: z.ZodType<Target> = z.object({
   name: z.string().optional(),
 });
 
-/**
- * Additional event-specific data
- */
-export type Properties = {};
-
-export const Properties$zodSchema: z.ZodType<Properties> = z.object({})
-  .describe("Additional event-specific data");
-
 export type EventDataAttributes = {
   action?: string | undefined;
   created_at?: string | undefined;
@@ -75,7 +67,6 @@ export type EventDataAttributes = {
   project?: EventDataProject | undefined;
   team?: EventDataTeam | undefined;
   target?: Target | undefined;
-  properties?: Properties | null | undefined;
 };
 
 export const EventDataAttributes$zodSchema: z.ZodType<EventDataAttributes> = z
@@ -84,8 +75,6 @@ export const EventDataAttributes$zodSchema: z.ZodType<EventDataAttributes> = z
     author: z.lazy(() => Author$zodSchema).optional(),
     created_at: z.string().optional(),
     project: z.lazy(() => EventDataProject$zodSchema).optional(),
-    properties: z.lazy(() => Properties$zodSchema).nullable().optional()
-      .describe("Additional event-specific data"),
     target: z.lazy(() => Target$zodSchema).optional(),
     team: z.lazy(() => EventDataTeam$zodSchema).optional(),
   });

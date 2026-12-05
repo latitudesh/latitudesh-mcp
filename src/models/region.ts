@@ -53,8 +53,16 @@ export const DataRegions$zodSchema: z.ZodType<DataRegions> = z.object({
   type: RegionType$zodSchema.optional(),
 });
 
-export type Region = { data?: DataRegions | undefined };
+export type RegionMeta = {};
+
+export const RegionMeta$zodSchema: z.ZodType<RegionMeta> = z.object({});
+
+export type Region = {
+  data?: DataRegions | undefined;
+  meta?: RegionMeta | undefined;
+};
 
 export const Region$zodSchema: z.ZodType<Region> = z.object({
   data: z.lazy(() => DataRegions$zodSchema).optional(),
+  meta: z.lazy(() => RegionMeta$zodSchema).optional(),
 });

@@ -9,11 +9,17 @@ import {
   ObjectStorageData$zodSchema,
 } from "./objectstoragedata.js";
 
-export type GetStorageBucketRequest = { id: string };
+export type GetStorageBucketRequest = {
+  id: string;
+  extraFieldsObjectStorages?: string | undefined;
+};
 
 export const GetStorageBucketRequest$zodSchema: z.ZodType<
   GetStorageBucketRequest
 > = z.object({
+  extraFieldsObjectStorages: z.string().describe(
+    "The `credentials` are provided as extra attributes that are lazy loaded. Only the storage creator may request them. To request, set `extra_fields[object_storages]=credentials` in the query string.",
+  ).optional(),
   id: z.string().describe("The object storage ID"),
 });
 

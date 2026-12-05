@@ -3,88 +3,28 @@
  */
 
 import * as z from "zod";
-import { ClosedEnum } from "../types/enums.js";
 import { ErrorObject, ErrorObject$zodSchema } from "./errorobject.js";
 import {
   LifecycleRuleData,
   LifecycleRuleData$zodSchema,
 } from "./lifecycleruledata.js";
-
-export const PatchStorageBucketLifecycleRuleType = {
-  LifecycleRules: "lifecycle_rules",
-} as const;
-export type PatchStorageBucketLifecycleRuleType = ClosedEnum<
-  typeof PatchStorageBucketLifecycleRuleType
->;
-
-export const PatchStorageBucketLifecycleRuleType$zodSchema = z.enum([
-  "lifecycle_rules",
-]);
-
-export type PatchStorageBucketLifecycleRuleAttributes = {
-  name: string;
-  enabled?: boolean | undefined;
-  prefix?: string | null | undefined;
-  expiration_days?: number | undefined;
-  noncurrent_days?: number | null | undefined;
-  abort_mpu_days_after_initiation?: number | null | undefined;
-};
-
-export const PatchStorageBucketLifecycleRuleAttributes$zodSchema: z.ZodType<
-  PatchStorageBucketLifecycleRuleAttributes
-> = z.object({
-  abort_mpu_days_after_initiation: z.int().nullable().optional().describe(
-    "Number of days after initiation to abort incomplete multipart uploads",
-  ),
-  enabled: z.boolean().optional().describe("Whether the rule is active"),
-  expiration_days: z.int().optional().describe(
-    "Number of days after object creation when the object expires",
-  ),
-  name: z.string().describe("Name of the lifecycle rule"),
-  noncurrent_days: z.int().nullable().optional().describe(
-    "Number of days after which noncurrent object versions expire",
-  ),
-  prefix: z.string().nullable().optional().describe(
-    "Object key prefix to filter which objects the rule applies to",
-  ),
-});
-
-export type PatchStorageBucketLifecycleRuleData = {
-  type: PatchStorageBucketLifecycleRuleType;
-  attributes: PatchStorageBucketLifecycleRuleAttributes;
-};
-
-export const PatchStorageBucketLifecycleRuleData$zodSchema: z.ZodType<
-  PatchStorageBucketLifecycleRuleData
-> = z.object({
-  attributes: z.lazy(() => PatchStorageBucketLifecycleRuleAttributes$zodSchema),
-  type: PatchStorageBucketLifecycleRuleType$zodSchema,
-});
-
-export type PatchStorageBucketLifecycleRuleRequestBody = {
-  data: PatchStorageBucketLifecycleRuleData;
-};
-
-export const PatchStorageBucketLifecycleRuleRequestBody$zodSchema: z.ZodType<
-  PatchStorageBucketLifecycleRuleRequestBody
-> = z.object({
-  data: z.lazy(() => PatchStorageBucketLifecycleRuleData$zodSchema),
-});
+import {
+  LifecycleRuleUpdatePayload,
+  LifecycleRuleUpdatePayload$zodSchema,
+} from "./lifecycleruleupdatepayload.js";
 
 export type PatchStorageBucketLifecycleRuleRequest = {
   bucket_id: string;
   id: string;
-  RequestBody: PatchStorageBucketLifecycleRuleRequestBody;
+  lifecycle_rule_update_payload: LifecycleRuleUpdatePayload;
 };
 
 export const PatchStorageBucketLifecycleRuleRequest$zodSchema: z.ZodType<
   PatchStorageBucketLifecycleRuleRequest
 > = z.object({
-  RequestBody: z.lazy(() =>
-    PatchStorageBucketLifecycleRuleRequestBody$zodSchema
-  ),
   bucket_id: z.string().describe("The object storage bucket ID"),
   id: z.string().describe("The lifecycle rule ID"),
+  lifecycle_rule_update_payload: LifecycleRuleUpdatePayload$zodSchema,
 });
 
 /**

@@ -14,7 +14,9 @@ export const tool$managedDatabasesCreateManagedDatabase: ToolDefinition<
   typeof args
 > = {
   name: "managed-databases-create-managed-database",
-  description: `Create a managed database`,
+  description: `Create a managed database
+
+Managed Databases is in maintenance mode: new databases can no longer be created. This endpoint only accepts restores, which require \`recovery.sourceDatabaseName\` pointing to an existing database in the project.`,
   annotations: {
     "title": "",
     "destructiveHint": false,

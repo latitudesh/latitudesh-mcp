@@ -43,12 +43,20 @@ export const ServerScheduleDeletionData$zodSchema: z.ZodType<
   type: ServerScheduleDeletionType$zodSchema.optional(),
 });
 
+export type ServerScheduleDeletionMeta = {};
+
+export const ServerScheduleDeletionMeta$zodSchema: z.ZodType<
+  ServerScheduleDeletionMeta
+> = z.object({});
+
 export type ServerScheduleDeletion = {
   data?: ServerScheduleDeletionData | undefined;
+  meta?: ServerScheduleDeletionMeta | undefined;
 };
 
 export const ServerScheduleDeletion$zodSchema: z.ZodType<
   ServerScheduleDeletion
 > = z.object({
   data: z.lazy(() => ServerScheduleDeletionData$zodSchema).optional(),
+  meta: z.lazy(() => ServerScheduleDeletionMeta$zodSchema).optional(),
 });

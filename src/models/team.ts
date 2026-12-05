@@ -3,8 +3,18 @@
  */
 
 import * as z from "zod";
+import { ClosedEnum } from "../types/enums.js";
 import { ProjectInclude, ProjectInclude$zodSchema } from "./projectinclude.js";
 import { UserInclude, UserInclude$zodSchema } from "./userinclude.js";
+
+export const TeamType = {
+  Teams: "teams",
+} as const;
+export type TeamType = ClosedEnum<typeof TeamType>;
+
+export const TeamType$zodSchema = z.enum([
+  "teams",
+]);
 
 export type TeamBilling = {
   id?: string | undefined;
@@ -87,9 +97,11 @@ export const TeamAttributes$zodSchema: z.ZodType<TeamAttributes> = z.object({
 export type Team = {
   id?: string | undefined;
   attributes?: TeamAttributes | undefined;
+  type?: TeamType | undefined;
 };
 
 export const Team$zodSchema: z.ZodType<Team> = z.object({
   attributes: z.lazy(() => TeamAttributes$zodSchema).optional(),
   id: z.string().optional(),
+  type: TeamType$zodSchema.optional(),
 });

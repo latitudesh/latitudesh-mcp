@@ -28,7 +28,7 @@ import { Result } from "../types/fp.js";
  * Create a cluster node group
  *
  * @remarks
- * Adds a node group to your cluster. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Signed requirements need to be signed again. Needs an owner, administrator or collaborator.
+ * Adds a node group to your cluster. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Signed requirements are locked and answer 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them. Needs an owner, administrator or collaborator.
  */
 export function clustersCreateProjectClusterNodeGroup(
   client$: LatitudeshCore,

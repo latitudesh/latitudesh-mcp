@@ -3,12 +3,37 @@
  */
 
 import * as z from "zod";
+import { Filesystems, Filesystems$zodSchema } from "./filesystems.js";
 
-export type ListFilesystemsRequest = { filterProject?: string | undefined };
+export type ListFilesystemsRequest = {
+  filterProject?: string | undefined;
+  filterName?: string | undefined;
+  pageSize?: number | undefined;
+  pageNumber?: number | undefined;
+  statsTotal?: string | undefined;
+};
 
 export const ListFilesystemsRequest$zodSchema: z.ZodType<
   ListFilesystemsRequest
 > = z.object({
+  filterName: z.string().describe(
+    "The name to filter by (case-insensitive exact match)",
+  ).optional(),
   filterProject: z.string().describe("The project ID or Slug to filter by")
     .optional(),
+  pageNumber: z.int().default(1).describe(
+    "Page number to return (starts at 1)",
+  ),
+  pageSize: z.int().default(50).describe("Number of items to return per page"),
+  statsTotal: z.string().describe(
+    "Request aggregate stats in the response `meta`. Use `count` to get the total number of records, returned as `meta.stats.total.count`.",
+  ).optional(),
+});
+
+export type ListFilesystemsResponse = { Result: Filesystems };
+
+export const ListFilesystemsResponse$zodSchema: z.ZodType<
+  ListFilesystemsResponse
+> = z.object({
+  Result: Filesystems$zodSchema,
 });

@@ -46,15 +46,25 @@ export const MembershipAttributes$zodSchema: z.ZodType<MembershipAttributes> = z
 export type MembershipData = {
   id?: string | undefined;
   attributes?: MembershipAttributes | undefined;
+  type?: string | undefined;
 };
 
 export const MembershipData$zodSchema: z.ZodType<MembershipData> = z.object({
   attributes: z.lazy(() => MembershipAttributes$zodSchema).optional(),
   id: z.string().optional(),
+  type: z.string().optional(),
 });
 
-export type Membership = { data?: MembershipData | undefined };
+export type MembershipMeta = {};
+
+export const MembershipMeta$zodSchema: z.ZodType<MembershipMeta> = z.object({});
+
+export type Membership = {
+  data?: MembershipData | undefined;
+  meta?: MembershipMeta | undefined;
+};
 
 export const Membership$zodSchema: z.ZodType<Membership> = z.object({
   data: z.lazy(() => MembershipData$zodSchema).optional(),
+  meta: z.lazy(() => MembershipMeta$zodSchema).optional(),
 });

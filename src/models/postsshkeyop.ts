@@ -45,12 +45,20 @@ export const PostSshKeyRequest$zodSchema: z.ZodType<PostSshKeyRequest> = z
     data: z.lazy(() => PostSshKeyData2$zodSchema),
   });
 
+export type PostSshKeyMeta = {};
+
+export const PostSshKeyMeta$zodSchema: z.ZodType<PostSshKeyMeta> = z.object({});
+
 /**
  * Created
  */
-export type PostSshKeyResponse = { data?: SshKeyData | undefined };
+export type PostSshKeyResponse = {
+  data?: SshKeyData | undefined;
+  meta?: PostSshKeyMeta | undefined;
+};
 
 export const PostSshKeyResponse$zodSchema: z.ZodType<PostSshKeyResponse> = z
   .object({
     data: SshKeyData$zodSchema.optional(),
+    meta: z.lazy(() => PostSshKeyMeta$zodSchema).optional(),
   }).describe("Created");

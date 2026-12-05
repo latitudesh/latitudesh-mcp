@@ -3,11 +3,6 @@
  */
 
 import * as z from "zod";
-import { ErrorObject, ErrorObject$zodSchema } from "./errorobject.js";
-import {
-  VirtualMachineRestores,
-  VirtualMachineRestores$zodSchema,
-} from "./virtualmachinerestores.js";
 
 export type ListVirtualMachineScopedRestoresRequest = {
   virtual_machine_id: string;
@@ -20,14 +15,3 @@ export const ListVirtualMachineScopedRestoresRequest$zodSchema: z.ZodType<
   backup_id: z.string(),
   virtual_machine_id: z.string(),
 });
-
-export type ListVirtualMachineScopedRestoresResponse =
-  | VirtualMachineRestores
-  | ErrorObject;
-
-export const ListVirtualMachineScopedRestoresResponse$zodSchema: z.ZodType<
-  ListVirtualMachineScopedRestoresResponse
-> = z.union([
-  VirtualMachineRestores$zodSchema,
-  ErrorObject$zodSchema,
-]);

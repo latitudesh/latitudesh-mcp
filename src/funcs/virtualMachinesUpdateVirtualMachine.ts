@@ -28,7 +28,8 @@ import { Result } from "../types/fp.js";
  * Update VM
  *
  * @remarks
- * Updates a Virtual Machine's display name (hostname).
+ * Updates a Virtual Machine: its display name (hostname), tags or billing cycle (200), or, sent on its
+ * own, its `plan` for a vertical upgrade (202).
  */
 export function virtualMachinesUpdateVirtualMachine(
   client$: LatitudeshCore,

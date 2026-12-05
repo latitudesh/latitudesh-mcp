@@ -85,7 +85,11 @@ async function $do(
   const body$ = null;
   const path$ = pathToFunc("/storage/filesystems")();
   const query$ = encodeFormQuery({
+    "filter[name]": payload$?.filterName,
     "filter[project]": payload$?.filterProject,
+    "page[number]": payload$?.pageNumber,
+    "page[size]": payload$?.pageSize,
+    "stats[total]": payload$?.statsTotal,
   });
 
   const headers$ = new Headers(compactMap({

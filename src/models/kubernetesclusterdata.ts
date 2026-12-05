@@ -252,6 +252,7 @@ export type Node = {
   ip?: string | null | undefined;
   internal_ip?: string | null | undefined;
   external_ip?: string | null | undefined;
+  version?: string | null | undefined;
 };
 
 export const Node$zodSchema: z.ZodType<Node> = z.object({
@@ -277,6 +278,9 @@ export const Node$zodSchema: z.ZodType<Node> = z.object({
   ),
   type: KubernetesClusterDataType$zodSchema.optional().describe(
     "The role of this node in the cluster",
+  ),
+  version: z.string().nullable().optional().describe(
+    "The Kubernetes version the node runs",
   ),
 });
 
